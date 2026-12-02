@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assistente Neuro+</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="topo">
+  <div class="marca"><span class="logo">N+</span><div><b>Assistente Neuro+</b><small>Neuro-MEP-Micro ao vivo</small></div></div>
+  <div class="pilulas">
+    <span id="pIA" class="pilula">IA: ...</span>
+    <span id="pVivo" class="pilula">Traçados: esperando</span>
+  </div>
+  <div class="acoes">
+    <button id="bPainel" class="btn">Painel do aparelho</button>
+    <button id="bCalibrar" class="btn">Calibrar teclas</button>
+    <button id="bCamera" class="btn">Câmera</button>
+    <button id="bChat" class="btn primario">Perguntar</button>
+  </div>
+</header>
+
+<main class="grade">
+  <!-- coluna 1: membro e sequência -->
+  <nav class="col seq">
+    <div class="abas" id="abasMembro"></div>
+    <div id="posicao" class="dica"></div>
+    <ol id="listaEstudos" class="estudos"></ol>
+    <button id="bLimpar" class="btn fino">Novo paciente (zerar)</button>
+  </nav>
+
+  <!-- coluna 2: ficha do passo -->
+  <section class="col ficha" id="ficha">
+    <div class="vazio">Escolha o membro e o primeiro nervo à esquerda.</div>
+  </section>
+
+  <!-- coluna 3: traçado e alertas -->
+  <section class="col vivo">
+    <div class="cartao">
+      <div class="linha-tit">
+        <h3>Onda agora</h3>
+        <div class="sim">
+          <select id="selDefeito" title="Simular uma onda para treinar"></select>
+          <button id="bSimular" class="btn fino">Simular</button>
+        </div>
+      </div>
+      <canvas id="tela" width="720" height="360"></canvas>
+      <div id="escalas" class="escalas"></div>
+      <div id="veredito" class="veredito neutro"><b>Esperando a primeira onda</b><span>Dê um choque no aparelho ou use o simulador.</span></div>
+      <div id="medidas" class="medidas"></div>
+      <div id="achados"></div>
+    </div>
+    <div id="alertas"></div>
+  </section>
+</main>
+
+<!-- chat -->
+<aside id="chat" class="gaveta escondido">
+  <div class="gaveta-topo"><b>Pergunte ao neurofisiologista</b><button class="x" data-fecha="chat">×</button></div>
+  <div id="msgs" class="msgs"></div>
+  <label class="chk"><input type="checkbox" id="chkOutras"> Pedir segunda opinião às outras IAs</label>
+  <form id="formChat" class="form-chat">
+    <textarea id="txtPergunta" rows="2" placeholder="Ex.: a onda está com chiado, o que eu faço?"></textarea>
+    <button class="btn primario">Enviar</button>
+  </form>
+</aside>
+
+<!-- câmera -->
+<div id="modalCamera" class="modal escondido">
+  <div class="caixa larga">
+    <div class="gaveta-topo"><b>Câmera no tripé (fase 2)</b><button class="x" data-fecha="modalCamera">×</button></div>
+    <p class="dica">Câmera de cima, pegando o membro inteiro e a fita métrica esticada. A IA confere se G1, G2, terra e a caneta estão no lugar.</p>
+    <div class="cam-linha">
+      <select id="selCam"></select>
+      <button id="bLigarCam" class="btn">Ligar</button>
+      <button id="bFoto" class="btn primario">Conferir posição</button>
+      <label class="chk"><input type="checkbox" id="chkAuto"> conferir a cada 20 s</label>
+    </div>
+    <video id="video" autoplay playsinline muted></video>
+    <canvas id="cFoto" class="escondido"></canvas>
+    <div id="respCam" class="resp-cam"></div>
+  </div>
+</div>
+
+<!-- calibrar teclas -->
+<div id="modalCal" class="modal escondido">
+  <div class="caixa larga">
+    <div class="gaveta-topo"><b>Calibrar teclas do seu Neuro-MEP-Micro</b><button class="x" data-fecha="modalCal">×</button></div>
+    <p class="dica">Aperte cada tecla no aparelho e veja o que acontece na tela do Neuro-MEP.NET. Se bater, toque em "Confere". Se não, escreva o que ela faz. As marcadas como <span class="tag inferida">a conferir</span> foram deduzidas pelas fotos.</p>
+    <div id="listaCal" class="lista-cal"></div>
+  </div>
+</div>
+
+<!-- painel -->
+<div id="modalPainel" class="modal escondido">
+  <div class="caixa">
+    <div class="gaveta-topo"><b>Painel do aparelho (esquema)</b><button class="x" data-fecha="modalPainel">×</button></div>
+    <div id="painelGrande"></div>
+    <p class="dica">Toque numa tecla para ver o que ela faz.</p>
+    <div id="painelInfo" class="dica"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

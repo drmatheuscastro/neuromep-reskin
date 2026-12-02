@@ -1,0 +1,83 @@
+{
+  "_nota": "Potenciais evocados no Neuro-MEP-Micro. Fontes: ISCEV VEP 2016, BSCN SEP Audit / Cruccu 2008, Open Access Guide to Audiology (Biagio de Jager), StatPearls BAEP. Impedância abaixo de 5 kΩ, diferença entre eletrodos até 1 kΩ. Duas réplicas sempre.",
+  "medida_10_20": "Fita do násio (fundinho do nariz) ao inion (calombo da nuca) e de uma orelha à outra por cima. Cz é o cruzamento das metades. Fz = 30% da medida nariz-nuca a partir do násio. Oz = 10% acima do inion. C3 e C4 = 20% da medida orelha-orelha para cada lado do Cz.",
+  "preparo_pele": "Esfregar o ponto com pasta abrasiva até a pele ficar levemente rosada, colocar pasta condutora no copinho e firmar. Medir impedância com a tecla Z. Meta: abaixo de 5 kΩ.",
+  "estudos": {
+    "pev_reversao": {
+      "nome": "PEV por reversão de padrão (xadrez)",
+      "para_que": "Mede o caminho da visão do olho até a parte de trás do cérebro.",
+      "eletrodo_tipo": "Copinho de Ag/AgCl ou ouro com pasta",
+      "eletrodos": {
+        "ativo": {"pos": "Oz", "leigo": "atrás da cabeça, um pouco acima do calombo da nuca, no meio", "medida": "10% da medida nariz-nuca acima do inion."},
+        "referencia": {"pos": "Fz", "leigo": "na testa, no meio, perto do começo do cabelo", "medida": "30% da medida nariz-nuca acima do násio."},
+        "terra": {"pos": "Cz, lóbulo da orelha ou mastoide", "leigo": "no topo da cabeça ou na orelha", "medida": "Qualquer um destes."},
+        "opcionais": "O1 e O2 (5 cm para cada lado do Oz) ou PO7 e PO8 para ver lesão de um lado só."
+      },
+      "estimulo": {"padrao": "xadrez preto e branco", "quadrado": "1 grau (grande) e 0,25 grau (pequeno)", "campo": "15 graus ou mais", "frequencia": "2,0 reversões por segundo", "luminancia": "50 cd/m² ou mais", "contraste": "80% ou mais", "distancia": "50 a 150 cm da tela", "olho": "um olho de cada vez, o outro tampado", "oculos": "com os óculos de longe se usar"},
+      "config": {"sensibilidade": "5 a 10 µV/div", "varredura": "25 a 30 ms/div (análise de 250 a 300 ms)", "passa_alta_Hz": 1, "passa_baixa_Hz": 100, "notch": "desligado", "promediacoes": "50 a 100 (mínimo 50)", "replicas": 2},
+      "teclas_passo_a_passo": ["F12 até 'VEP pattern reversal' e escolher o olho.", "Z para impedância abaixo de 5 kΩ.", "Tampar o outro olho, pedir para olhar o pontinho do centro da tela.", "Σ ligado com 100 somas; ▶ para iniciar.", "⏸ se piscar muito; refazer a segunda réplica.", "Marcar N75, P100 e N135 clicando no nome na barra e depois na onda."],
+      "ondas": {"N75": "primeiro vale, cerca de 75 ms", "P100": "o grande pico positivo (para baixo no Neuro-MEP.NET), cerca de 100 ms", "N135": "vale depois do P100"},
+      "normal": {"P100_latencia_ms": "geralmente até 115 a 117 (usar tabela do laboratório)", "diferenca_entre_olhos_ms": "até 8 a 10", "amplitude": "medida do N75 ao P100", "fonte": "ISCEV 2016 recomenda valores do próprio laboratório"},
+      "camera": "Oz e Fz na linha do meio, olho tampado, paciente olhando o centro."
+    },
+    "pev_flash": {
+      "nome": "PEV por flash",
+      "para_que": "Para quem não consegue olhar o xadrez (criança, paciente sem colaboração, olho muito ruim).",
+      "eletrodos": {"ativo": {"pos": "Oz", "leigo": "atrás da cabeça", "medida": "10% acima do inion."}, "referencia": {"pos": "Fz", "leigo": "testa", "medida": "30% acima do násio."}, "terra": {"pos": "Cz ou orelha", "leigo": "topo da cabeça", "medida": ""}},
+      "estimulo": {"tipo": "flash ou óculos de LED", "frequencia": "1 Hz"},
+      "config": {"sensibilidade": "10 µV/div", "varredura": "30 ms/div", "passa_alta_Hz": 1, "passa_baixa_Hz": 100, "promediacoes": "50 a 100", "replicas": 2},
+      "ondas": {"N2": "cerca de 90 ms", "P2": "cerca de 120 ms"},
+      "normal": {"nota": "muito variável; comparar os dois olhos"}
+    },
+    "pess_ms": {
+      "nome": "PESS do membro superior (mediano)",
+      "para_que": "Mede a sensibilidade da mão até o cérebro, passando pelo pescoço.",
+      "eletrodo_tipo": "Copinho no couro cabeludo e no pescoço; adesivo no Erb",
+      "estimulo": {"local": "nervo mediano no punho, mesmo ponto do motor", "catodo": "PROXIMAL", "duracao_ms": 0.2, "intensidade": "um pouco acima do limiar motor: o polegar mexe de leve", "frequencia": "3 a 5 Hz"},
+      "eletrodos": {
+        "erb": {"pos": "Ponto de Erb", "leigo": "2 a 3 cm acima da clavícula, no ângulo com o músculo grosso do pescoço", "medida": "No ângulo entre a cabeça clavicular do ECM e a clavícula, do mesmo lado do choque. Referência no Erb do outro lado ou Fz."},
+        "cervical": {"pos": "C5 a C7 (processo espinhoso)", "leigo": "na nuca, no ossinho saliente da base do pescoço ou um pouco acima", "medida": "Referência na frente do pescoço ou Fz."},
+        "cortical": {"pos": "CP3 ou CP4 (C3' ou C4')", "leigo": "no alto da cabeça, do lado OPOSTO à mão estimulada, 2 cm atrás de C3 ou C4", "medida": "Referência Fz."},
+        "terra": {"pos": "antebraço ou braço", "leigo": "no braço, entre o choque e o ombro", "medida": "Entre o choque e o registro."}
+      },
+      "config": {"sensibilidade": "2 a 5 µV/div", "varredura": "5 ms/div (análise de 50 ms)", "passa_alta_Hz": 3, "passa_baixa_Hz": 2000, "promediacoes": "200 a 500", "replicas": 2},
+      "teclas_passo_a_passo": ["F12 até 'SEP upper limb'.", "Z para impedância.", "Preto para o cotovelo; subir o choque até o polegar mexer de leve.", "Σ com 500 somas; ▶.", "Segunda réplica: latência igual (até 0,5 ms) e amplitude parecida (até 20%).", "Marcar N9 (Erb), N13 (cervical) e N20 (cortical)."],
+      "ondas": {"N9": "Erb, cerca de 9 a 10 ms", "N13": "cervical, cerca de 13 ms", "N20": "cortical, cerca de 19 a 20 ms"},
+      "normal": {"nota": "usar tabela do laboratório; interpicos N9-N13 e N13-N20 são os mais úteis", "fonte": "BSCN SEP Audit; Cruccu 2008"},
+      "camera": "Copinho no lado oposto da cabeça, Erb acima da clavícula do lado do choque."
+    },
+    "pess_mi": {
+      "nome": "PESS do membro inferior (tibial)",
+      "para_que": "Mede a sensibilidade do pé até o cérebro, passando pela coluna.",
+      "estimulo": {"local": "nervo tibial atrás do maléolo medial", "catodo": "PROXIMAL", "duracao_ms": 0.2, "intensidade": "acima do limiar motor: o dedão dobra de leve", "frequencia": "3 a 5 Hz"},
+      "eletrodos": {
+        "poplitea": {"pos": "Fossa poplítea", "leigo": "atrás do joelho, no meio", "medida": "4 a 6 cm acima da prega poplítea; referência 3 a 4 cm acima dela."},
+        "lombar": {"pos": "L1 ou T12", "leigo": "na coluna, na altura da última costela", "medida": "Referência acima do umbigo ou na crista ilíaca."},
+        "cortical": {"pos": "Cz'", "leigo": "2 cm atrás do topo da cabeça", "medida": "Referência Fz."},
+        "terra": {"pos": "panturrilha ou coxa", "leigo": "na perna, entre o choque e o joelho", "medida": "Entre o choque e o registro."}
+      },
+      "config": {"sensibilidade": "2 a 5 µV/div", "varredura": "10 ms/div (análise de 100 ms)", "passa_alta_Hz": 3, "passa_baixa_Hz": 2000, "promediacoes": "200 a 500", "replicas": 2},
+      "teclas_passo_a_passo": ["F12 até 'SEP lower limb'.", "Z para impedância.", "Preto para o joelho; subir até o dedão mexer de leve.", "Σ com 500; ▶.", "Segunda réplica.", "Marcar N8 (poplítea), N22 (lombar) e P40 (cortical)."],
+      "ondas": {"N8": "poplítea", "N22": "lombar", "P40": "cortical, cerca de 37 a 42 ms"},
+      "normal": {"nota": "depende da altura; usar tabela do laboratório", "fonte": "BSCN SEP Audit"},
+      "camera": "Copinho 2 cm atrás do topo da cabeça, eletrodo atrás do joelho 4 a 6 cm acima da prega."
+    },
+    "peate": {
+      "nome": "PEATE (BERA, potencial auditivo de tronco)",
+      "para_que": "Mede o caminho do som do ouvido até o tronco do cérebro.",
+      "eletrodo_tipo": "Copinho com pasta; fone de inserção (espuma no ouvido)",
+      "eletrodos": {
+        "ativo": {"pos": "Cz ou Fz", "leigo": "no topo da cabeça ou na testa", "medida": "Ver medida 10-20."},
+        "referencia": {"pos": "A1 ou M1 (esquerda) e A2 ou M2 (direita)", "leigo": "no lóbulo da orelha ou no ossinho atrás da orelha, dos dois lados", "medida": "Canal 1 com a orelha estimulada, canal 2 com a do outro lado."},
+        "terra": {"pos": "Fpz (testa)", "leigo": "na testa, no meio, acima do nariz", "medida": "10% acima do násio."}
+      },
+      "estimulo": {"tipo": "clique de 0,1 ms (100 µs)", "intensidade": "80 dB nHL ou mais (no aparelho aparece como dB; a tela mostrou ±100 dB, ajustar para 80 a 90)", "frequencia": "10 a 11,1 Hz (abaixo de 30 Hz; 11,1 Hz se a onda I estiver ruim)", "polaridade": "rarefação e condensação separadas, depois comparar", "mascaramento": "ruído de 50 dB nHL no ouvido do outro lado"},
+      "config": {"sensibilidade": "0,2 a 0,5 µV/div", "varredura": "1 ms/div (análise de 10 ms em adulto)", "passa_alta_Hz": 100, "passa_baixa_Hz": 3000, "promediacoes": "2000", "rejeicao": "±10 µV", "replicas": 2, "ruido_residual_max_uV": 0.2},
+      "teclas_passo_a_passo": ["F12 até 'BAEP' e escolher a orelha.", "Z para impedância.", "Conferir o fone: espuma bem dentro do canal, cabo sem dobra.", "Na tela de áudio estimulação: ajustar Ampl para 80 a 90 dB, Dur 100 µs, Freq 10 a 11,1 Hz (o aparelho veio em ±100 dB, 100 µs, 10,0 Hz).", "Σ com 2000; ▶.", "Segunda réplica e marcar I, III e V."],
+      "ondas": {"I": "cerca de 1,5 ms", "III": "cerca de 3,5 ms", "V": "cerca de 5,5 ms"},
+      "normal": {"interpicos_ms": {"I-III": 2.0, "III-V": 1.8, "I-V": 3.8}, "diferenca_onda_V_entre_orelhas_max_ms": 0.4, "nota": "valores aproximados; usar média mais 2 DP do laboratório", "fonte": "Open Access Guide to Audiology"},
+      "armadilhas": ["Fone mal colocado ou caindo: todas as latências aumentam, mas os interpicos ficam normais.", "Onda V entre 0,1 e 1 µV: sem promediação suficiente não aparece."],
+      "camera": "Fone dentro do ouvido, copinhos no topo da cabeça e nos dois lóbulos ou mastoides."
+    }
+  }
+}

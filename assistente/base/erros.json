@@ -1,0 +1,205 @@
+{
+  "_nota": "Tabela de erros: o que o motor de detecção procura, o alerta vermelho e a correção em linguagem simples com a tecla exata do Neuro-MEP-Micro. Nível: vermelho = técnica, refazer; amarelo = investigar antes de aceitar; verde = pode guardar mesmo se doente. Fonte principal: Dumitru, Barkhaus e Nandedkar 2026 (Muscle Nerve 73:149-208) e Chen 2016.",
+  "erros": {
+    "ruido_60hz": {
+      "nivel": "vermelho",
+      "sinal": "Ondulação regular de 60 Hz (um 'pente' com picos a cada 16,7 ms) na linha de base.",
+      "alerta": "Chiado da tomada na linha. O terra ou o contato de um eletrodo está ruim.",
+      "correcao": "1) Confira se o terra está ENTRE o choque e o registro e bem colado. 2) Aperte Z para medir a impedância: o eletrodo com número alto está mal colado. 3) Limpe a pele com álcool, passe gel só embaixo do eletrodo e cole de novo. 4) Afaste celular, carregador e régua de tomada. Não ligue o filtro de rede para esconder.",
+      "teclas": [
+        "Z"
+      ]
+    },
+    "linha_base_inclinada": {
+      "nivel": "vermelho",
+      "sinal": "Linha de base que sobe ou desce muito (deriva lenta) antes da onda.",
+      "alerta": "Linha torta: contato ruim ou terra solto.",
+      "correcao": "Cole o terra de novo entre o choque e o registro, confira o gel e espere 2 a 3 segundos antes de chocar. Se ainda torta, aperte Z.",
+      "teclas": [
+        "Z"
+      ]
+    },
+    "saturacao": {
+      "nivel": "vermelho",
+      "sinal": "Onda cortada em cima ou embaixo (topo achatado), ou sinal batendo no limite da tela.",
+      "alerta": "A onda está grande demais para a escala e foi cortada.",
+      "correcao": "Gire o botão do MEIO (sensibilidade) para a esquerda até a onda caber inteira na tela, por exemplo de 2 mV/div para 5 mV/div.",
+      "teclas": [
+        "SENSIBILIDADE"
+      ]
+    },
+    "onda_grande_na_tela": {
+      "nivel": "amarelo",
+      "sinal": "A onda passa de 4,5 divisões na tela (sai por cima ou por baixo), mas não está cortada.",
+      "alerta": "A onda está grande demais na tela.",
+      "correcao": "Gire o botão do MEIO (sensibilidade) para a esquerda um ou dois cliques, por exemplo de 1 mV/div para 2 ou 5 mV/div, até a onda ocupar 2 a 4 quadradinhos. A onda em si está boa.",
+      "teclas": [
+        "SENSIBILIDADE"
+      ]
+    },
+    "onda_pequena_na_tela": {
+      "nivel": "amarelo",
+      "sinal": "Onda ocupa menos de uma divisão na tela.",
+      "alerta": "A onda está pequena na tela, fica difícil marcar.",
+      "correcao": "Gire o botão do MEIO (sensibilidade) para a direita até a onda ocupar 2 a 4 quadradinhos.",
+      "teclas": [
+        "SENSIBILIDADE"
+      ]
+    },
+    "onda_fora_da_janela": {
+      "nivel": "amarelo",
+      "sinal": "Onda começa depois de 80% da tela ou termina cortada à direita.",
+      "alerta": "A onda não coube no tempo da tela.",
+      "correcao": "Gire o botão de CIMA (varredura) para aumentar os ms por divisão, por exemplo de 2 para 5 ms/div.",
+      "teclas": [
+        "VARREDURA"
+      ]
+    },
+    "deflexao_inicial_positiva": {
+      "nivel": "vermelho",
+      "sinal": "No motor, a onda começa descendo (positiva) antes de subir.",
+      "alerta": "O G1 não está em cima do ponto mais forte do músculo.",
+      "correcao": "Descole o G1 e cole 0,5 a 1 cm para o lado (para o meio da barriga do músculo). No mediano, procure o meio da almofadinha do polegar; no ulnar, o meio da borda do mindinho; no fibular, o centro do bolinho do peito do pé. Se a onda positiva só aparece no ponto do cotovelo, pode ser anastomose de Martin-Gruber: avise o médico.",
+      "teclas": []
+    },
+    "nao_supramaximo": {
+      "nivel": "vermelho",
+      "sinal": "A amplitude ainda cresceu mais de 5% com o último aumento de choque.",
+      "alerta": "O choque ainda não é forte o bastante: nem todas as fibras responderam.",
+      "correcao": "Aperte F3 (ou gire o botão de BAIXO) para subir o choque mais 20 a 30%. Se já estiver alto (acima de 50 mA) e ainda crescendo, aumente a duração com a tecla de pulso para cima (0,2 para 0,5 ms) e aperte mais a caneta na pele.",
+      "teclas": [
+        "F3",
+        "INTENSIDADE",
+        "DUR_MAIS"
+      ]
+    },
+    "artefato_estimulo": {
+      "nivel": "vermelho",
+      "sinal": "Pico grande logo no início que invade o começo da onda; latência de início não dá para marcar.",
+      "alerta": "O choque está 'vazando' e cobrindo o começo da onda.",
+      "correcao": "1) Seque o suor e o gel entre a caneta e os eletrodos. 2) Gire a caneta de choque mantendo a ponta preta no lugar (gire o vermelho em volta). 3) Confira se o terra está entre o choque e o registro. 4) Diminua a duração com F4 se estiver maior que 0,2 ms.",
+      "teclas": [
+        "F4"
+      ]
+    },
+    "ondas_nao_reproduzem": {
+      "nivel": "vermelho",
+      "sinal": "Duas ondas seguidas diferem mais de 10% na amplitude ou mais de 0,2 ms na latência.",
+      "alerta": "As duas ondas não ficaram iguais. Não grave ainda.",
+      "correcao": "Segure a caneta firme no mesmo lugar, peça para o paciente relaxar e dê mais dois choques únicos (amarelo '.'). Só grave quando as duas se sobrepuserem.",
+      "teclas": [
+        "UNICO"
+      ]
+    },
+    "snr_baixo_sensitivo": {
+      "nivel": "amarelo",
+      "sinal": "No sensitivo, a onda tem altura menor que 3 vezes o ruído da linha de base.",
+      "alerta": "A onda sensitiva está misturada com o chiado.",
+      "correcao": "Aperte Σ e some 4 a 10 respostas. Peça para o paciente relaxar a mão (soltar os dedos). Confira o terra e a impedância (Z).",
+      "teclas": [
+        "SIGMA",
+        "Z"
+      ]
+    },
+    "ausencia_resposta": {
+      "nivel": "amarelo",
+      "sinal": "Nenhuma onda acima do ruído.",
+      "alerta": "Nenhuma onda apareceu. Antes de dizer que não tem, vamos conferir a técnica.",
+      "correcao": "1) Ponta preta virada para o G1? 2) Caneta em cima do nervo? Mova 1 cm para os lados. 3) Temperatura acima de 32 °C (mão) ou 31 °C (pé)? 4) Choque no máximo e duração 0,5 ms? 5) Σ com 10 somas no sensitivo. 6) Compare com o outro lado. Só então chame de ausente.",
+      "teclas": [
+        "F3",
+        "DUR_MAIS",
+        "SIGMA"
+      ]
+    },
+    "temperatura_baixa": {
+      "nivel": "vermelho",
+      "sinal": "Temperatura informada abaixo de 32 °C (mão) ou 31 °C (pé).",
+      "alerta": "Membro frio: o nervo fica lento e a onda parece doente sem ser.",
+      "correcao": "Aqueça com bolsa térmica, água morna ou manta por 5 a 10 minutos e meça de novo no dorso da mão ou do pé.",
+      "teclas": []
+    },
+    "catodo_invertido": {
+      "nivel": "vermelho",
+      "sinal": "Latência 0,3 a 0,5 ms maior que o esperado com onda normal, ou o choque falha mesmo forte.",
+      "alerta": "A caneta pode estar virada ao contrário.",
+      "correcao": "Vire a caneta: a ponta PRETA aponta para o G1 (Preto Perto). Na onda F e no reflexo H é o contrário: preto para o corpo.",
+      "teclas": []
+    },
+    "queda_proximal": {
+      "nivel": "amarelo",
+      "sinal": "Amplitude no ponto de cima caiu mais de 50% (ulnar e mediano) ou mais do que o limite do nervo, em relação ao ponto de baixo.",
+      "alerta": "A onda caiu muito no ponto de cima. Pode ser bloqueio de verdade ou choque fraco.",
+      "correcao": "1) Suba o choque nesse ponto até a onda parar de crescer (F3) e aumente a duração (pulso para cima). 2) Aperte a caneta mais fundo. 3) Mova a caneta 1 cm para o lado. 4) Confira a distância. Se continuar, guarde: pode ser doença (bloqueio de condução). No mediano com queda no cotovelo e onda positiva, pensar em Martin-Gruber.",
+      "teclas": [
+        "F3",
+        "DUR_MAIS"
+      ]
+    },
+    "latencia_fora_esperado": {
+      "nivel": "amarelo",
+      "sinal": "Latência muito diferente do esperado para a distância usada.",
+      "alerta": "A latência ficou estranha para essa distância.",
+      "correcao": "Confira com a fita: 8 cm no motor, 14 cm no sensitivo de dedo e sural, 10 cm no radial. Confira se o número digitado no aparelho é o mesmo da fita.",
+      "teclas": [
+        "VARREDURA",
+        "SENSIBILIDADE"
+      ]
+    },
+    "terra_fora_do_meio": {
+      "nivel": "vermelho",
+      "sinal": "Artefato de estímulo grande e ruído juntos (o motor de detecção vê os dois ao mesmo tempo).",
+      "alerta": "O terra parece estar fora do lugar.",
+      "correcao": "O terra é o recheio do sanduíche: tem que ficar ENTRE a caneta de choque e os eletrodos de registro. No membro inferior, no peito do pé ou na perna, entre o tornozelo e o pé. No reflexo H e no PESS do tibial, na perna, entre o joelho (região poplítea, o vão atrás do joelho) e o G1.",
+      "teclas": []
+    },
+    "agulha_sem_atividade_insercao": {
+      "nivel": "amarelo",
+      "sinal": "Na agulha, a inserção não gera nenhuma atividade (traço plano ao mexer).",
+      "alerta": "A agulha parece estar fora do músculo (na gordura ou no tendão).",
+      "correcao": "Médico: avance a agulha mais alguns milímetros (2 a 5 mm) e procure o som de 'chiado curto' da inserção. Confira o ponto e a profundidade da ficha do músculo.",
+      "teclas": []
+    },
+    "agulha_pum_distante": {
+      "nivel": "amarelo",
+      "sinal": "PUMs com subida lenta (tempo de subida maior que 0,5 ms) e som abafado.",
+      "alerta": "A agulha está longe das fibras: as unidades estão 'abafadas'.",
+      "correcao": "Médico: mexa a agulha 0,5 a 1 mm até o som ficar 'seco e estalado' (subida rápida, menor que 0,5 ms) antes de medir.",
+      "teclas": []
+    },
+    "agulha_contracao_no_repouso": {
+      "nivel": "amarelo",
+      "sinal": "No repouso aparecem PUMs voluntários.",
+      "alerta": "O paciente não relaxou: não dá para ver fibrilação assim.",
+      "correcao": "Peça para soltar o membro, apoie bem, mude a posição. Só olhe o repouso com o traço calmo.",
+      "teclas": []
+    },
+    "impedancia_alta_evocado": {
+      "nivel": "vermelho",
+      "sinal": "Impedância acima de 5 kΩ ou diferença entre eletrodos maior que 1 kΩ.",
+      "alerta": "Contato ruim no couro cabeludo.",
+      "correcao": "Afaste o cabelo, esfregue a pele com pasta abrasiva até ficar rosada, encha o copinho de pasta condutora e firme. Aperte Z de novo.",
+      "teclas": [
+        "Z"
+      ]
+    },
+    "replicas_diferentes_evocado": {
+      "nivel": "vermelho",
+      "sinal": "As duas réplicas do evocado diferem mais que 0,5 ms (ou 1% da janela) na latência ou mais de 20% na amplitude.",
+      "alerta": "As duas réplicas não bateram. Ainda não dá para confiar.",
+      "correcao": "Aumente as somas (Σ), peça para relaxar a mandíbula e o pescoço, apague a luz forte e faça uma terceira réplica.",
+      "teclas": [
+        "SIGMA"
+      ]
+    },
+    "ruido_residual_peate": {
+      "nivel": "amarelo",
+      "sinal": "Ruído residual acima de 0,2 µV no PEATE.",
+      "alerta": "Muito ruído para ver a onda V.",
+      "correcao": "Paciente deitado, de olhos fechados, relaxado (pode dormir). Mais somas (Σ até 3000 a 4000). Confira o fone dentro do ouvido.",
+      "teclas": [
+        "SIGMA"
+      ]
+    }
+  }
+}

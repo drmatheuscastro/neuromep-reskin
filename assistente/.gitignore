@@ -1,0 +1,7 @@
+.perfil_janela/
+__pycache__/
+tracos_entrada/*
+!tracos_entrada/.gitkeep
+base/teclas_calibradas.json
+.env
+*.key

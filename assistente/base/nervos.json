@@ -1,0 +1,345 @@
+{
+  "_nota": "Protocolos de condução e agulha para o Neuro-MEP-Micro. Ordem por membro inteiro: 1º motor, 2º sensitivo (e ondas tardias), 3º agulha. Fontes: Chen et al. 2016 (AANEM), Tankisi et al. 2020 (IFCN), Dumitru et al. 2026. Itens com 'fonte': 'classico' vêm de livros-texto clássicos (Preston e Shapiro; Perotto) e devem ser conferidos pelo médico.",
+  "padroes_gerais": {
+    "temperatura_minima_C": {"membro_superior": 32, "membro_inferior": 31, "onde_medir": {"membro_superior": "dorso da mão", "membro_inferior": "dorso do pé"}},
+    "distancias_cm": {"motor_distal": 8, "sensitivo_dedo_e_sural": 14, "radial_e_antebraquial": 10, "segmento_proximal": 10, "ulnar_abaixo_cotovelo_a_partir_epicondilo": 4},
+    "reprodutibilidade": "Duas ondas seguidas sobrepostas: latência igual (diferença até 0,2 ms no motor e 0,1 ms no sensitivo) e amplitude com diferença até 10%.",
+    "supramaximo": "Subir o choque até a onda parar de crescer e então mais 20 a 30%.",
+    "filtros": {
+      "motor": {"passa_alta_Hz": 2, "passa_baixa_Hz": 10000, "fonte": "IFCN 2020 (1 Hz a 5 kHz) e AANEM 2016 (2 a 3 Hz a 10 kHz)"},
+      "sensitivo": {"passa_alta_Hz": 20, "passa_baixa_Hz": 2000, "fonte": "AANEM 2016 (20 Hz a 2 kHz); IFCN 2020 aceita 10 Hz a 5 kHz"},
+      "agulha": {"passa_alta_Hz": 10, "passa_baixa_Hz": 10000, "fonte": "IFCN 2020 (2 Hz a 10 kHz); 10 Hz reduz oscilação da linha de base"},
+      "notch": "Desligado. Se o chiado de 60 Hz aparecer, corrigir o terra e o contato, não o filtro."
+    }
+  },
+  "membros": {
+    "superior": {
+      "nome": "Membro superior",
+      "ordem": ["mediano_motor", "ulnar_motor", "mediano_sensitivo", "ulnar_sensitivo", "radial_sensitivo", "mediano_f", "ulnar_f", "agulha_ms"],
+      "posicao_paciente": "Deitado de barriga para cima, braço ao lado do corpo, palma da mão para cima, apoiado e relaxado. Para o ulnar no cotovelo: cotovelo dobrado a 90 graus.",
+      "temperatura": {"minima_C": 32, "onde": "dorso da mão"}
+    },
+    "inferior": {
+      "nome": "Membro inferior",
+      "ordem": ["fibular_motor", "tibial_motor", "sural_sensitivo", "fibular_superficial_sensitivo", "tibial_f", "fibular_f", "reflexo_h", "agulha_mi"],
+      "posicao_paciente": "Deitado de barriga para cima, perna esticada e relaxada, pé apoiado. Para a fossa poplítea e o sural: deitado de lado ou de barriga para baixo, com um travesseiro sob o tornozelo.",
+      "temperatura": {"minima_C": 31, "onde": "dorso do pé"}
+    }
+  },
+  "estudos": {
+    "mediano_motor": {
+      "membro": "superior", "tipo": "motor", "nome": "Mediano motor",
+      "para_que": "Mede o nervo que fecha a mão e mexe o polegar. É o nervo do túnel do carpo.",
+      "mnemonico": "Polegar Gordinho, Punho 8",
+      "eletrodo_tipo": "Adesivo de superfície (G1, G2 e terra)",
+      "eletrodos": {
+        "G1": {"anatomico": "abdutor curto do polegar (APB), na eminência tenar", "leigo": "no meio da almofadinha da palma embaixo do polegar", "medida": "Metade da distância entre a prega distal do punho e a junta da base do polegar (MCF do polegar)."},
+        "G2": {"anatomico": "falange proximal do polegar, logo além da MCF", "leigo": "no primeiro ossinho do polegar, logo depois da junta", "medida": "3 a 4 cm do G1, em cima do osso."},
+        "terra": {"anatomico": "dorso da mão ou palma, entre o punho e o G1", "leigo": "nas costas da mão (ou na palma), entre o choque do punho e o polegar", "medida": "No meio do caminho entre o ponto do choque e o G1."}
+      },
+      "estimulos": [
+        {"id": "punho", "anatomico": "nervo mediano no punho, entre o tendão do palmar longo e o tendão do flexor radial do carpo", "leigo": "no meio do punho, entre os dois cordões do meio", "medida": "8 cm do centro do G1, medidos com fita seguindo o caminho do nervo.", "catodo": "distal (preto virado para o polegar)"},
+        {"id": "cotovelo", "anatomico": "nervo mediano na fossa cubital, medial à artéria braquial e ao tendão do bíceps", "leigo": "na dobra da frente do cotovelo, um pouco para o lado de dentro de onde se sente o pulso", "medida": "Anote a distância do punho até aqui com a fita (geralmente 20 a 25 cm).", "catodo": "distal"}
+      ],
+      "config": {"sensibilidade": "2 mV/div", "varredura": "2 ms/div", "passa_alta_Hz": 2, "passa_baixa_Hz": 10000, "duracao_ms": 0.2, "intensidade_inicial_mA": 5, "intensidade_tipica_supramaxima_mA": "15 a 35", "intensidade_max_mA": 60},
+      "teclas_passo_a_passo": [
+        "F12 até aparecer 'Median motor' (ou escolha no protocolo do Neuro-MEP.NET).",
+        "Z para medir impedância dos eletrodos; refazer o contato se algum estiver alto.",
+        "Gire o botão de CIMA (varredura) até 2 ms/div e o do MEIO (sensibilidade) até 2 mV/div.",
+        "Aperte o amarelo grande '.' (choque único) com 5 mA.",
+        "F3 (ou gire o botão de BAIXO) para subir de 5 em 5 mA até a onda parar de crescer, depois mais 20 a 30%.",
+        "Duas ondas iguais: confira os marcadores (início e pico) com o joystick ou mouse e grave (OK ou F7/F8).",
+        "Digite a distância do punho até o G1 (8 cm) com o botão de cima (1 mm) e o do meio (10 mm)."
+      ],
+      "normal": {"amplitude_min_mV": 4.1, "latencia_distal_max_ms": 4.5, "vc_min_ms": 49, "fonte": "Chen 2016"},
+      "onda_esperada": {"polaridade_inicial": "negativa (para cima no Neuro-MEP.NET)", "latencia_ms": [2.5, 4.5], "amplitude_mV": [4, 20]},
+      "camera": "Ver G1 no meio da almofadinha do polegar, G2 no polegar, terra entre punho e mão, fita de 8 cm do G1 até o ponto preto do estimulador."
+    },
+    "ulnar_motor": {
+      "membro": "superior", "tipo": "motor", "nome": "Ulnar motor",
+      "para_que": "Mede o nervo do lado do mindinho, que passa no 'osso do choquinho' do cotovelo.",
+      "mnemonico": "Mindinho Gordinho, cotovelo a 90",
+      "eletrodo_tipo": "Adesivo de superfície",
+      "eletrodos": {
+        "G1": {"anatomico": "abdutor do dedo mínimo (ADM), na eminência hipotenar", "leigo": "na borda da mão do lado do mindinho, no meio", "medida": "Metade da distância entre a prega distal do punho e a junta da base do mindinho (MCF do 5º dedo)."},
+        "G2": {"anatomico": "falange proximal do 5º dedo", "leigo": "no primeiro ossinho do mindinho", "medida": "3 a 4 cm do G1."},
+        "terra": {"anatomico": "dorso da mão, entre o punho e o G1", "leigo": "nas costas da mão", "medida": "Entre o choque do punho e o G1."}
+      },
+      "estimulos": [
+        {"id": "punho", "anatomico": "nervo ulnar no punho, radial ao tendão do flexor ulnar do carpo", "leigo": "no punho, do lado do mindinho, logo ao lado do cordão da beirada", "medida": "8 cm do centro do G1.", "catodo": "distal"},
+        {"id": "abaixo_cotovelo", "anatomico": "nervo ulnar abaixo do sulco ulnar", "leigo": "logo abaixo do 'osso do choquinho' do cotovelo", "medida": "Cotovelo dobrado a 90 graus. 4 cm abaixo (distal) do epicôndilo medial.", "catodo": "distal"},
+        {"id": "acima_cotovelo", "anatomico": "nervo ulnar acima do sulco ulnar, entre bíceps e tríceps", "leigo": "acima do cotovelo, no lado de dentro do braço, no vão entre os dois músculos", "medida": "10 cm acima do ponto 'abaixo do cotovelo', medidos com a fita fazendo a curva do cotovelo dobrado.", "catodo": "distal"}
+      ],
+      "config": {"sensibilidade": "2 mV/div", "varredura": "2 ms/div", "passa_alta_Hz": 2, "passa_baixa_Hz": 10000, "duracao_ms": 0.2, "intensidade_inicial_mA": 5, "intensidade_tipica_supramaxima_mA": "15 a 40", "intensidade_max_mA": 60},
+      "teclas_passo_a_passo": [
+        "F12 até 'Ulnar motor'.",
+        "Z para impedância.",
+        "Botão de cima 2 ms/div, botão do meio 2 mV/div.",
+        "Choque único (amarelo '.'), F3 para subir até supramáximo.",
+        "Repetir em cada ponto (punho, abaixo, acima do cotovelo) e digitar cada distância."
+      ],
+      "normal": {"amplitude_min_mV": 7.9, "latencia_distal_max_ms": 3.7, "vc_min_ms": {"antebraco": 52, "atraves_cotovelo": 43, "acima_cotovelo": 50}, "queda_vc_cotovelo_max": "15 m/s ou 23%", "fonte": "Chen 2016"},
+      "onda_esperada": {"polaridade_inicial": "negativa", "latencia_ms": [2.0, 3.7], "amplitude_mV": [6, 18]},
+      "camera": "G1 na borda do mindinho, cotovelo a 90 graus, marcas do epicôndilo, 4 cm e +10 cm visíveis."
+    },
+    "mediano_sensitivo": {
+      "membro": "superior", "tipo": "sensitivo", "nome": "Mediano sensitivo (antidrômico, dedo 2)",
+      "para_que": "Mede o nervo da sensibilidade do indicador. É o primeiro a sofrer no túnel do carpo.",
+      "mnemonico": "Anel no Indicador, Sente 14",
+      "eletrodo_tipo": "Anel (mola ou velcro) no dedo",
+      "eletrodos": {
+        "G1": {"anatomico": "anel na falange proximal do 2º dedo", "leigo": "anel no primeiro ossinho do indicador, perto da mão", "medida": "Logo depois da junta da base do indicador."},
+        "G2": {"anatomico": "anel na falange média/distal do 2º dedo", "leigo": "segundo anel mais para a ponta do indicador", "medida": "3 a 4 cm depois do G1."},
+        "terra": {"anatomico": "palma ou dorso da mão, entre o punho e os anéis", "leigo": "na palma ou costas da mão, entre o choque e os anéis", "medida": "No meio do caminho."}
+      },
+      "estimulos": [
+        {"id": "punho", "anatomico": "nervo mediano no punho, entre palmar longo e flexor radial do carpo", "leigo": "no meio do punho", "medida": "14 cm do G1, com a fita reta pela palma.", "catodo": "distal"}
+      ],
+      "config": {"sensibilidade": "20 µV/div", "varredura": "1 ms/div", "passa_alta_Hz": 20, "passa_baixa_Hz": 2000, "duracao_ms": 0.1, "intensidade_inicial_mA": 5, "intensidade_tipica_supramaxima_mA": "10 a 25", "intensidade_max_mA": 40, "promediacao": "Se a onda for menor que 5 µV ou com ruído, ligar Σ e somar 4 a 10 respostas."},
+      "teclas_passo_a_passo": [
+        "F12 até 'Median sensory'.",
+        "Botão do meio 20 µV/div, botão de cima 1 ms/div.",
+        "F4 para duração 0,1 ms.",
+        "Choque único, subir com F3 até a onda parar de crescer, mais 20%.",
+        "Se pequena ou com chiado: Σ e somar 4 a 10.",
+        "Marcar início, pico e amplitude pico a pico; gravar."
+      ],
+      "normal": {"amplitude_min_uV": 11, "latencia_inicio_max_ms": 3.3, "latencia_pico_max_ms": 4.0, "fonte": "Chen 2016"},
+      "onda_esperada": {"polaridade_inicial": "negativa (ou pequena positiva antes)", "latencia_ms": [2.0, 4.0], "amplitude_uV": [10, 80]},
+      "camera": "Anéis no indicador (G1 perto da mão), terra na palma, 14 cm do G1 ao ponto preto."
+    },
+    "ulnar_sensitivo": {
+      "membro": "superior", "tipo": "sensitivo", "nome": "Ulnar sensitivo (antidrômico, dedo 5)",
+      "para_que": "Mede a sensibilidade do mindinho.",
+      "mnemonico": "Anel no Mindinho, Sente 14",
+      "eletrodo_tipo": "Anel",
+      "eletrodos": {
+        "G1": {"anatomico": "anel na falange proximal do 5º dedo", "leigo": "anel na base do mindinho", "medida": "Logo depois da junta da base."},
+        "G2": {"anatomico": "anel distal do 5º dedo", "leigo": "anel mais para a ponta do mindinho", "medida": "3 a 4 cm depois do G1."},
+        "terra": {"anatomico": "dorso da mão", "leigo": "costas da mão", "medida": "Entre o choque e os anéis."}
+      },
+      "estimulos": [
+        {"id": "punho", "anatomico": "nervo ulnar no punho, radial ao flexor ulnar do carpo", "leigo": "punho do lado do mindinho", "medida": "14 cm do G1.", "catodo": "distal"}
+      ],
+      "config": {"sensibilidade": "20 µV/div", "varredura": "1 ms/div", "passa_alta_Hz": 20, "passa_baixa_Hz": 2000, "duracao_ms": 0.1, "intensidade_inicial_mA": 5, "intensidade_max_mA": 40},
+      "teclas_passo_a_passo": ["F12 até 'Ulnar sensory'.", "20 µV/div e 1 ms/div.", "Choque único, subir com F3.", "Σ se precisar.", "Marcar e gravar."],
+      "normal": {"amplitude_min_uV": 10, "latencia_inicio_max_ms": 3.1, "latencia_pico_max_ms": 4.0, "fonte": "Chen 2016"},
+      "onda_esperada": {"polaridade_inicial": "negativa", "latencia_ms": [2.0, 4.0], "amplitude_uV": [8, 60]},
+      "camera": "Anéis no mindinho, 14 cm até o ponto preto."
+    },
+    "radial_sensitivo": {
+      "membro": "superior", "tipo": "sensitivo", "nome": "Radial superficial sensitivo",
+      "para_que": "Mede a sensibilidade das costas da mão do lado do polegar.",
+      "mnemonico": "Costas do Polegar, Radial 10",
+      "eletrodo_tipo": "Adesivo ou barra",
+      "eletrodos": {
+        "G1": {"anatomico": "ramo superficial do nervo radial sobre o tendão do extensor longo do polegar, na tabaqueira anatômica", "leigo": "nas costas da mão, no cordão do polegar, na covinha da base do polegar", "medida": "Palpe o cordão com o polegar esticado para trás."},
+        "G2": {"anatomico": "dorso do 1º espaço, distal", "leigo": "3 a 4 cm mais para a ponta do polegar", "medida": "3 a 4 cm do G1."},
+        "terra": {"anatomico": "dorso da mão", "leigo": "costas da mão", "medida": "Entre o choque e o G1."}
+      },
+      "estimulos": [
+        {"id": "antebraco", "anatomico": "nervo radial superficial na borda lateral do rádio", "leigo": "na borda do antebraço do lado do polegar", "medida": "10 cm do G1.", "catodo": "distal"}
+      ],
+      "config": {"sensibilidade": "20 µV/div", "varredura": "1 ms/div", "passa_alta_Hz": 20, "passa_baixa_Hz": 2000, "duracao_ms": 0.1, "intensidade_inicial_mA": 5, "intensidade_max_mA": 30},
+      "teclas_passo_a_passo": ["F12 até 'Radial sensory'.", "20 µV/div e 1 ms/div.", "Choque único, F3 até supramáximo.", "Marcar e gravar."],
+      "normal": {"amplitude_min_uV": 7, "latencia_inicio_max_ms": 2.2, "latencia_pico_max_ms": 2.8, "fonte": "Chen 2016"},
+      "onda_esperada": {"polaridade_inicial": "negativa", "latencia_ms": [1.5, 2.8], "amplitude_uV": [7, 60]},
+      "camera": "G1 na tabaqueira, 10 cm até o ponto preto na borda do rádio."
+    },
+    "mediano_f": {
+      "membro": "superior", "tipo": "onda_f", "nome": "Onda F do mediano",
+      "para_que": "Avalia o caminho inteiro do nervo até a medula (raízes).",
+      "mnemonico": "Preto para o Peito",
+      "eletrodo_tipo": "Mesmos eletrodos do motor",
+      "eletrodos": {"G1": {"anatomico": "APB", "leigo": "almofadinha do polegar", "medida": "Igual ao motor."}, "G2": {"anatomico": "falange do polegar", "leigo": "polegar", "medida": "Igual ao motor."}, "terra": {"anatomico": "dorso da mão", "leigo": "costas da mão", "medida": "Igual ao motor."}},
+      "estimulos": [{"id": "punho", "anatomico": "nervo mediano no punho", "leigo": "meio do punho", "medida": "Mesmo ponto do motor.", "catodo": "PROXIMAL (preto virado para o cotovelo)"}],
+      "config": {"sensibilidade": "200 µV/div", "varredura": "5 ms/div", "passa_alta_Hz": 2, "passa_baixa_Hz": 10000, "duracao_ms": 0.2, "intensidade": "supramáximo do motor", "estimulos": "10 a 20 choques, 1 por segundo", "modo": "série (amarelo '...')"},
+      "teclas_passo_a_passo": ["F12 até 'F-wave median'.", "Virar a caneta: PRETO para o lado do cotovelo.", "Botão do meio 200 µV/div, de cima 5 ms/div.", "Amarelo '...' (série) para 10 a 20 choques.", "Conferir marcadores da F mínima e gravar."],
+      "normal": {"latencia_min_max_ms": 31, "persistencia_min_pct": 50, "fonte": "classico (depende da altura)"},
+      "onda_esperada": {"latencia_ms": [22, 31], "amplitude_uV": [50, 500]},
+      "camera": "Estimulador com o preto apontando para o cotovelo."
+    },
+    "ulnar_f": {
+      "membro": "superior", "tipo": "onda_f", "nome": "Onda F do ulnar",
+      "para_que": "Avalia o ulnar até as raízes C8 e T1.",
+      "mnemonico": "Preto para o Peito",
+      "eletrodo_tipo": "Mesmos do motor",
+      "eletrodos": {"G1": {"anatomico": "ADM", "leigo": "borda do mindinho", "medida": "Igual ao motor."}, "G2": {"anatomico": "falange do 5º dedo", "leigo": "mindinho", "medida": "Igual ao motor."}, "terra": {"anatomico": "dorso da mão", "leigo": "costas da mão", "medida": "Igual ao motor."}},
+      "estimulos": [{"id": "punho", "anatomico": "nervo ulnar no punho", "leigo": "punho lado do mindinho", "medida": "Mesmo ponto do motor.", "catodo": "PROXIMAL"}],
+      "config": {"sensibilidade": "200 µV/div", "varredura": "5 ms/div", "passa_alta_Hz": 2, "passa_baixa_Hz": 10000, "duracao_ms": 0.2, "estimulos": "10 a 20", "modo": "série"},
+      "teclas_passo_a_passo": ["F12 até 'F-wave ulnar'.", "Preto para o cotovelo.", "200 µV/div, 5 ms/div.", "Série '...' 10 a 20.", "Gravar."],
+      "normal": {"latencia_min_max_ms": 32, "fonte": "classico"},
+      "onda_esperada": {"latencia_ms": [22, 32], "amplitude_uV": [50, 500]},
+      "camera": "Preto para o cotovelo."
+    },
+    "fibular_motor": {
+      "membro": "inferior", "tipo": "motor", "nome": "Fibular (peroneiro) motor",
+      "para_que": "Mede o nervo que levanta o pé. Sofre no joelho (cabeça da fíbula), por exemplo em quem cruza as pernas.",
+      "mnemonico": "Bolinho do Pé, Tornozelo 8",
+      "eletrodo_tipo": "Adesivo",
+      "eletrodos": {
+        "G1": {"anatomico": "extensor curto dos dedos (EDB), no dorso do pé", "leigo": "no 'músculo gordinho' do peito do pé, do lado de fora, que estufa quando levanta os dedos", "medida": "Peça para levantar os dedos e cole no meio do bolinho."},
+        "G2": {"anatomico": "articulação metatarsofalângica do 5º dedo", "leigo": "na junta da base do dedinho do pé", "medida": "Em cima do osso, longe do músculo."},
+        "terra": {"anatomico": "dorso do pé ou tornozelo, entre o choque e o G1", "leigo": "no peito do pé, entre o tornozelo e o bolinho", "medida": "Entre o choque do tornozelo e o G1."}
+      },
+      "estimulos": [
+        {"id": "tornozelo", "anatomico": "nervo fibular profundo no tornozelo, lateral ao tendão do tibial anterior", "leigo": "na frente do tornozelo, do lado de fora do cordão grosso que aparece quando levanta o pé", "medida": "8 cm do centro do G1.", "catodo": "distal"},
+        {"id": "abaixo_cabeca_fibula", "anatomico": "nervo fibular comum abaixo e atrás da cabeça da fíbula", "leigo": "logo abaixo do calombinho de osso do lado de fora da perna, abaixo do joelho", "medida": "2 a 3 cm abaixo e um pouco atrás da cabeça da fíbula.", "catodo": "distal"},
+        {"id": "fossa_poplitea_lateral", "anatomico": "nervo fibular comum na fossa poplítea lateral, medial ao tendão do bíceps femoral", "leigo": "atrás do joelho, do lado de fora, encostado no tendão duro", "medida": "10 cm acima do ponto abaixo da cabeça da fíbula.", "catodo": "distal"}
+      ],
+      "config": {"sensibilidade": "1 mV/div", "varredura": "5 ms/div", "passa_alta_Hz": 2, "passa_baixa_Hz": 10000, "duracao_ms": 0.2, "intensidade_inicial_mA": 10, "intensidade_tipica_supramaxima_mA": "20 a 60", "intensidade_max_mA": 80},
+      "teclas_passo_a_passo": ["F12 até 'Peroneal motor'.", "Z para impedância.", "Botão do meio 1 mV/div, de cima 5 ms/div.", "Choque único com 10 mA, F3 até supramáximo.", "Repetir nos 3 pontos e digitar as distâncias."],
+      "normal": {"amplitude_min_mV": 1.3, "latencia_distal_max_ms": 6.5, "vc_min_ms": 38, "queda_amplitude_max": {"cabeca_fibula": "25%", "tornozelo_ate_abaixo_cabeca": "32%"}, "fonte": "Chen 2016"},
+      "onda_esperada": {"polaridade_inicial": "negativa", "latencia_ms": [3.0, 6.5], "amplitude_mV": [1.5, 10]},
+      "camera": "G1 no bolinho do peito do pé, terra no dorso do pé, 8 cm até o ponto preto no tornozelo.",
+      "armadilhas": ["EDB fraco ou atrofiado: registrar no tibial anterior.", "Onda maior no joelho do que no tornozelo: pensar em fibular acessório (estimular atrás do maléolo lateral)."]
+    },
+    "tibial_motor": {
+      "membro": "inferior", "tipo": "motor", "nome": "Tibial motor",
+      "para_que": "Mede o nervo que dobra o pé para baixo e mexe os músculos da sola.",
+      "mnemonico": "Arco de Dentro, Tornozelo 8, Joelho no Meio",
+      "eletrodo_tipo": "Adesivo",
+      "eletrodos": {
+        "G1": {"anatomico": "abdutor do hálux", "leigo": "na lateral de dentro do pé, embaixo do arco", "medida": "1 cm abaixo e 1 cm atrás da tuberosidade do navicular (o calombo de dentro do pé)."},
+        "G2": {"anatomico": "articulação metatarsofalângica do hálux", "leigo": "na junta da base do dedão", "medida": "Em cima do osso."},
+        "terra": {"anatomico": "dorso do pé ou tornozelo", "leigo": "peito do pé", "medida": "Entre o choque e o G1."}
+      },
+      "estimulos": [
+        {"id": "tornozelo", "anatomico": "nervo tibial atrás do maléolo medial", "leigo": "atrás do ossinho de dentro do tornozelo", "medida": "8 cm do G1, seguindo a curva.", "catodo": "distal"},
+        {"id": "fossa_poplitea", "anatomico": "nervo tibial na fossa poplítea, linha média", "leigo": "no meio do vão atrás do joelho", "medida": "Anote a distância do tornozelo até aqui com a fita.", "catodo": "distal"}
+      ],
+      "config": {"sensibilidade": "2 mV/div", "varredura": "5 ms/div", "passa_alta_Hz": 2, "passa_baixa_Hz": 10000, "duracao_ms": 0.2, "intensidade_inicial_mA": 10, "intensidade_tipica_supramaxima_mA": "30 a 70", "intensidade_max_mA": 90},
+      "teclas_passo_a_passo": ["F12 até 'Tibial motor'.", "2 mV/div e 5 ms/div.", "Choque único com 10 mA, F3 até supramáximo; na fossa poplítea pode precisar de duração 0,5 ms (tecla de pulso para cima).", "Digitar distâncias e gravar."],
+      "normal": {"amplitude_min_mV": 4.4, "latencia_distal_max_ms": 6.1, "vc_min_ms": 39, "queda_amplitude_max": "71% (dispersão normal no joelho)", "fonte": "Chen 2016"},
+      "onda_esperada": {"polaridade_inicial": "negativa", "latencia_ms": [3.0, 6.1], "amplitude_mV": [4, 20]},
+      "camera": "G1 abaixo e atrás do calombo de dentro do pé, 8 cm até o ponto preto atrás do maléolo."
+    },
+    "sural_sensitivo": {
+      "membro": "inferior", "tipo": "sensitivo", "nome": "Sural sensitivo",
+      "para_que": "Mede a sensibilidade da borda de fora do pé. É o mais sensível para polineuropatia (diabetes).",
+      "mnemonico": "Atrás do Ossinho de Fora, Sente 14",
+      "eletrodo_tipo": "Barra ou adesivo",
+      "eletrodos": {
+        "G1": {"anatomico": "nervo sural atrás do maléolo lateral", "leigo": "atrás do ossinho de fora do tornozelo, entre ele e o tendão de Aquiles", "medida": "Logo atrás e abaixo do maléolo lateral."},
+        "G2": {"anatomico": "borda lateral do pé, distal", "leigo": "3 cm mais para a frente, na borda de fora do pé", "medida": "3 a 4 cm do G1."},
+        "terra": {"anatomico": "perna, entre o choque e o G1", "leigo": "na perna, entre a caneta de choque e o tornozelo", "medida": "No meio do caminho."}
+      },
+      "estimulos": [
+        {"id": "panturrilha", "anatomico": "nervo sural na face posterolateral da panturrilha", "leigo": "na batata da perna, um pouco para o lado de fora da linha do meio", "medida": "14 cm do G1.", "catodo": "distal"}
+      ],
+      "config": {"sensibilidade": "10 µV/div", "varredura": "1 ms/div", "passa_alta_Hz": 20, "passa_baixa_Hz": 2000, "duracao_ms": 0.1, "intensidade_inicial_mA": 5, "intensidade_max_mA": 40, "promediacao": "Σ com 4 a 10 somas se menor que 5 µV."},
+      "teclas_passo_a_passo": ["F12 até 'Sural sensory'.", "10 µV/div, 1 ms/div.", "F4 para 0,1 ms.", "Choque único, F3; mover a caneta 1 cm para os lados até achar a maior onda.", "Σ se pequena.", "Marcar e gravar."],
+      "normal": {"amplitude_min_uV": 4, "latencia_inicio_max_ms": 3.6, "latencia_pico_max_ms": 4.5, "fonte": "Chen 2016"},
+      "onda_esperada": {"polaridade_inicial": "negativa", "latencia_ms": [2.5, 4.5], "amplitude_uV": [4, 40]},
+      "camera": "G1 entre o maléolo lateral e o Aquiles, 14 cm até o ponto preto."
+    },
+    "fibular_superficial_sensitivo": {
+      "membro": "inferior", "tipo": "sensitivo", "nome": "Fibular superficial sensitivo",
+      "para_que": "Mede a sensibilidade do peito do pé.",
+      "mnemonico": "Frente do Tornozelo, 12",
+      "eletrodo_tipo": "Barra ou adesivo",
+      "eletrodos": {
+        "G1": {"anatomico": "nervo fibular superficial na face anterolateral do tornozelo", "leigo": "na frente do tornozelo, 1 a 2 dedos para dentro do ossinho de fora", "medida": "Na linha entre os dois ossinhos do tornozelo, mais perto do de fora."},
+        "G2": {"anatomico": "dorso do pé, distal", "leigo": "3 cm mais para a frente no peito do pé", "medida": "3 a 4 cm do G1."},
+        "terra": {"anatomico": "perna", "leigo": "na perna entre o choque e o tornozelo", "medida": "Entre os dois."}
+      },
+      "estimulos": [
+        {"id": "perna", "anatomico": "face anterolateral da perna, anterior à fíbula", "leigo": "na frente e um pouco para fora da perna", "medida": "12 cm do G1.", "catodo": "distal"}
+      ],
+      "config": {"sensibilidade": "10 µV/div", "varredura": "1 ms/div", "passa_alta_Hz": 20, "passa_baixa_Hz": 2000, "duracao_ms": 0.1, "intensidade_inicial_mA": 5, "intensidade_max_mA": 40},
+      "teclas_passo_a_passo": ["F12 até 'Superficial peroneal sensory'.", "10 µV/div, 1 ms/div.", "Choque único, F3.", "Σ se precisar. Gravar."],
+      "normal": {"amplitude_min_uV": 5, "latencia_pico_max_ms": 4.4, "fonte": "classico (Preston e Shapiro); conferir tabela do laboratório"},
+      "onda_esperada": {"polaridade_inicial": "negativa", "latencia_ms": [2.5, 4.5], "amplitude_uV": [5, 30]},
+      "camera": "G1 na frente do tornozelo, 12 cm até o ponto preto."
+    },
+    "tibial_f": {
+      "membro": "inferior", "tipo": "onda_f", "nome": "Onda F do tibial",
+      "para_que": "Avalia o tibial até as raízes S1 e S2.",
+      "mnemonico": "Preto para o Joelho",
+      "eletrodo_tipo": "Mesmos do tibial motor",
+      "eletrodos": {"G1": {"anatomico": "abdutor do hálux", "leigo": "arco de dentro do pé", "medida": "Igual ao motor."}, "G2": {"anatomico": "MTF do hálux", "leigo": "base do dedão", "medida": "Igual."}, "terra": {"anatomico": "dorso do pé", "leigo": "peito do pé", "medida": "Igual."}},
+      "estimulos": [{"id": "tornozelo", "anatomico": "nervo tibial atrás do maléolo medial", "leigo": "atrás do ossinho de dentro", "medida": "Mesmo ponto.", "catodo": "PROXIMAL"}],
+      "config": {"sensibilidade": "200 µV/div", "varredura": "10 ms/div", "passa_alta_Hz": 2, "passa_baixa_Hz": 10000, "duracao_ms": 0.2, "estimulos": "10 a 20", "modo": "série"},
+      "teclas_passo_a_passo": ["F12 até 'F-wave tibial'.", "Preto para o joelho.", "200 µV/div e 10 ms/div.", "Série '...'.", "Gravar."],
+      "normal": {"latencia_min_max_ms": 56, "fonte": "classico (depende da altura)"},
+      "onda_esperada": {"latencia_ms": [40, 56], "amplitude_uV": [50, 500]},
+      "camera": "Preto apontando para o joelho."
+    },
+    "fibular_f": {
+      "membro": "inferior", "tipo": "onda_f", "nome": "Onda F do fibular",
+      "para_que": "Avalia o fibular até L5. Muitas vezes ausente em pessoa normal.",
+      "mnemonico": "Preto para o Joelho",
+      "eletrodo_tipo": "Mesmos do fibular motor",
+      "eletrodos": {"G1": {"anatomico": "EDB", "leigo": "bolinho do peito do pé", "medida": "Igual."}, "G2": {"anatomico": "MTF do 5º dedo", "leigo": "base do dedinho", "medida": "Igual."}, "terra": {"anatomico": "dorso do pé", "leigo": "peito do pé", "medida": "Igual."}},
+      "estimulos": [{"id": "tornozelo", "anatomico": "nervo fibular profundo no tornozelo", "leigo": "frente do tornozelo", "medida": "Mesmo ponto.", "catodo": "PROXIMAL"}],
+      "config": {"sensibilidade": "200 µV/div", "varredura": "10 ms/div", "passa_alta_Hz": 2, "passa_baixa_Hz": 10000, "duracao_ms": 0.2, "estimulos": "10 a 20", "modo": "série"},
+      "teclas_passo_a_passo": ["F12 até 'F-wave peroneal'.", "Preto para o joelho.", "200 µV/div e 10 ms/div.", "Série '...'.", "Gravar."],
+      "normal": {"latencia_min_max_ms": 56, "fonte": "classico"},
+      "onda_esperada": {"latencia_ms": [40, 56], "amplitude_uV": [20, 300]},
+      "camera": "Preto para o joelho."
+    },
+    "reflexo_h": {
+      "membro": "inferior", "tipo": "reflexo_h", "nome": "Reflexo H (sóleo)",
+      "para_que": "É o 'reflexo do tornozelo' medido no aparelho. Avalia a raiz S1.",
+      "mnemonico": "Choque fraco, longo e devagar",
+      "eletrodo_tipo": "Adesivo",
+      "eletrodos": {
+        "G1": {"anatomico": "músculo sóleo, face medial da panturrilha", "leigo": "na batata da perna, lado de dentro, mais para baixo", "medida": "Metade da distância entre a prega poplítea e o maléolo medial, logo ao lado de dentro da tíbia."},
+        "G2": {"anatomico": "tendão do calcâneo", "leigo": "no tendão de Aquiles", "medida": "Em cima do tendão, acima do calcanhar."},
+        "terra": {"anatomico": "panturrilha, entre o joelho e o G1", "leigo": "na perna, entre o joelho e o G1", "medida": "Entre o choque e o G1."}
+      },
+      "estimulos": [{"id": "fossa_poplitea", "anatomico": "nervo tibial na fossa poplítea", "leigo": "no meio do vão atrás do joelho", "medida": "Anote a distância até o G1.", "catodo": "PROXIMAL (preto para cima, para a coxa)"}],
+      "config": {"sensibilidade": "500 µV/div", "varredura": "10 ms/div", "passa_alta_Hz": 2, "passa_baixa_Hz": 10000, "duracao_ms": 1.0, "intensidade_inicial_mA": 3, "frequencia": "1 choque a cada 2 a 10 segundos", "subida": "de 1 em 1 mA até a onda H ficar no máximo; depois a M cresce e a H some"},
+      "teclas_passo_a_passo": ["F12 até 'H-reflex'.", "Duração 1,0 ms (tecla de pulso para cima até 1 ms).", "500 µV/div e 10 ms/div.", "Choque único fraco, subir de 1 em 1 mA.", "Guardar a H de maior amplitude.", "Fazer o outro lado para comparar."],
+      "normal": {"latencia_max_ms": 34, "diferenca_lados_max_ms": 1.5, "fonte": "classico (corrigir por altura e idade)"},
+      "onda_esperada": {"latencia_ms": [26, 34], "amplitude_uV": [500, 5000]},
+      "camera": "Preto apontando para a coxa, G1 na batata da perna lado de dentro, G2 no Aquiles."
+    },
+    "agulha_ms": {
+      "membro": "superior", "tipo": "agulha", "nome": "EMG de agulha, membro superior",
+      "para_que": "Ver se o músculo tem sinais de nervo machucado (fibrilação) e como estão as unidades motoras.",
+      "aviso": "A agulha é ato médico. Quem coloca a agulha é o médico. O app só orienta o local e lê o sinal.",
+      "eletrodo_tipo": "Agulha concêntrica descartável (25 a 37 mm). Terra de superfície no mesmo membro.",
+      "terra": "Adesivo no dorso da mão ou no antebraço do mesmo lado.",
+      "config": {"repouso": {"sensibilidade": "50 µV/div", "varredura": "10 ms/div"}, "contracao": {"sensibilidade": "200 a 500 µV/div", "varredura": "10 ms/div"}, "passa_alta_Hz": 10, "passa_baixa_Hz": 10000},
+      "teclas_passo_a_passo": ["F12 até 'Needle EMG' e escolher o músculo.", "▶ para iniciar a aquisição contínua; ouvir o som.", "Repouso: 50 µV/div; mexer a agulha 0,5 a 1 mm por vez em 4 direções.", "Contração leve: 200 a 500 µV/div; pedir força fraca e guardar 10 a 20 PUMs.", "⏸ para pausar; OK para guardar o trecho."],
+      "musculos": [
+        {"id": "APB", "nome": "Abdutor curto do polegar", "raizes": "C8-T1", "nervo": "mediano", "local": "Tangencial, lateral ao ponto médio do 1º metacarpo (meio da almofadinha do polegar, mais para fora).", "ativar": "Abrir o polegar para longe da mão.", "profundidade_mm": "5 a 10"},
+        {"id": "FDI", "nome": "Primeiro interósseo dorsal", "raizes": "C8-T1", "nervo": "ulnar", "local": "Costas da mão, a meio caminho entre a junta da base do polegar e a do indicador.", "ativar": "Abrir o indicador para o lado do polegar.", "profundidade_mm": "5 a 10"},
+        {"id": "ADM", "nome": "Abdutor do dedo mínimo", "raizes": "C8-T1", "nervo": "ulnar", "local": "Ponto médio do 5º metacarpo, na borda da mão.", "ativar": "Abrir o mindinho.", "profundidade_mm": "5 a 10"},
+        {"id": "FCR", "nome": "Flexor radial do carpo", "raizes": "C6-C7", "nervo": "mediano", "local": "4 dedos abaixo do ponto médio entre o tendão do bíceps e o epicôndilo medial.", "ativar": "Dobrar o punho para o lado do polegar.", "profundidade_mm": "10 a 15"},
+        {"id": "PT", "nome": "Pronador redondo", "raizes": "C6-C7", "nervo": "mediano", "local": "2 dedos abaixo do ponto médio entre o tendão do bíceps e o epicôndilo medial.", "ativar": "Virar a palma para baixo com o cotovelo esticado.", "profundidade_mm": "10 a 20"},
+        {"id": "FPL", "nome": "Flexor longo do polegar", "raizes": "C7-T1", "nervo": "mediano (interósseo anterior)", "local": "Um terço da distância do punho ao cotovelo, sobre o rádio.", "ativar": "Dobrar a ponta do polegar.", "profundidade_mm": "15 a 25"},
+        {"id": "PQ", "nome": "Pronador quadrado", "raizes": "C7-T1", "nervo": "mediano (interósseo anterior)", "local": "3 dedos acima do ponto médio entre os estiloides, pelo dorso, atravessando a membrana interóssea.", "ativar": "Virar a palma para baixo com o cotovelo dobrado.", "profundidade_mm": "20 a 30"},
+        {"id": "FCU", "nome": "Flexor ulnar do carpo", "raizes": "C8-T1", "nervo": "ulnar", "local": "Meio do antebraço, lado de dentro (lado do mindinho).", "ativar": "Dobrar o punho para o lado do mindinho.", "profundidade_mm": "10 a 15"},
+        {"id": "EIP", "nome": "Extensor próprio do indicador", "raizes": "C7-C8", "nervo": "radial (interósseo posterior)", "local": "2 dedos acima do estiloide da ulna, no dorso.", "ativar": "Esticar o indicador.", "profundidade_mm": "10 a 15"},
+        {"id": "EDC", "nome": "Extensor comum dos dedos", "raizes": "C7-C8", "nervo": "radial (interósseo posterior)", "local": "3 a 4 dedos abaixo do olécrano, dorso do antebraço.", "ativar": "Esticar o dedo médio.", "profundidade_mm": "10 a 15"},
+        {"id": "BR", "nome": "Braquiorradial", "raizes": "C5-C6", "nervo": "radial", "local": "3 a 4 dedos abaixo do ponto médio entre o tendão do bíceps e o epicôndilo lateral.", "ativar": "Dobrar o cotovelo com o polegar para cima.", "profundidade_mm": "10 a 20"},
+        {"id": "TRI", "nome": "Tríceps (cabeça lateral)", "raizes": "C6-C8", "nervo": "radial", "local": "Logo abaixo do ponto médio entre o epicôndilo lateral e o ombro, atrás do braço.", "ativar": "Esticar o cotovelo.", "profundidade_mm": "15 a 25"},
+        {"id": "BIC", "nome": "Bíceps", "raizes": "C5-C6", "nervo": "musculocutâneo", "local": "Ponto médio entre o tendão do bíceps e a frente do ombro.", "ativar": "Dobrar o cotovelo com a palma para cima.", "profundidade_mm": "15 a 25"},
+        {"id": "DEL", "nome": "Deltoide médio", "raizes": "C5-C6", "nervo": "axilar", "local": "3 dedos abaixo da ponta do ombro (acrômio), na lateral.", "ativar": "Levantar o braço para o lado.", "profundidade_mm": "15 a 25", "fonte": "classico"}
+      ],
+      "fonte": "Musculoskeletal Key (pontos de inserção) e Perotto (clássico)"
+    },
+    "agulha_mi": {
+      "membro": "inferior", "tipo": "agulha", "nome": "EMG de agulha, membro inferior",
+      "aviso": "A agulha é ato médico. Pontos do membro inferior vêm de livro clássico (Perotto, Preston e Shapiro) e devem ser conferidos pelo médico.",
+      "eletrodo_tipo": "Agulha concêntrica descartável (37 a 50 mm para coxa e quadril).",
+      "terra": "Adesivo no dorso do pé ou na perna do mesmo lado.",
+      "config": {"repouso": {"sensibilidade": "50 µV/div", "varredura": "10 ms/div"}, "contracao": {"sensibilidade": "200 a 500 µV/div", "varredura": "10 ms/div"}, "passa_alta_Hz": 10, "passa_baixa_Hz": 10000},
+      "teclas_passo_a_passo": ["F12 até 'Needle EMG' e o músculo.", "▶ para iniciar; repouso 50 µV/div.", "Contração leve 200 a 500 µV/div.", "⏸ e OK para guardar."],
+      "musculos": [
+        {"id": "TA", "nome": "Tibial anterior", "raizes": "L4-L5", "nervo": "fibular profundo", "local": "4 dedos abaixo da tuberosidade da tíbia e 1 dedo para fora da canela.", "ativar": "Levantar o pé (pé para cima).", "profundidade_mm": "15 a 25", "fonte": "classico"},
+        {"id": "EHL", "nome": "Extensor longo do hálux", "raizes": "L5", "nervo": "fibular profundo", "local": "Terço de baixo da perna, 3 a 4 dedos acima do tornozelo, logo para fora da canela.", "ativar": "Levantar o dedão.", "profundidade_mm": "15 a 25", "fonte": "classico"},
+        {"id": "PL", "nome": "Fibular longo", "raizes": "L5-S1", "nervo": "fibular superficial", "local": "3 dedos abaixo da cabeça da fíbula, na lateral da perna.", "ativar": "Virar a sola do pé para fora.", "profundidade_mm": "15 a 20", "fonte": "classico"},
+        {"id": "GM", "nome": "Gastrocnêmio medial", "raizes": "S1-S2", "nervo": "tibial", "local": "Barriga de dentro da batata da perna, um palmo abaixo da prega poplítea.", "ativar": "Ficar na ponta do pé (empurrar o pé para baixo).", "profundidade_mm": "15 a 25", "fonte": "classico"},
+        {"id": "TP", "nome": "Tibial posterior", "raizes": "L5-S1", "nervo": "tibial", "local": "Só o médico: via anterior, atravessando o tibial anterior e a membrana, no meio da perna.", "ativar": "Virar a sola do pé para dentro.", "profundidade_mm": "30 a 50", "fonte": "classico"},
+        {"id": "VM", "nome": "Vasto medial", "raizes": "L2-L4", "nervo": "femoral", "local": "4 dedos acima do canto de cima e de dentro da patela.", "ativar": "Esticar o joelho apertando a perna na maca.", "profundidade_mm": "20 a 30", "fonte": "classico"},
+        {"id": "ADL", "nome": "Adutor longo", "raizes": "L2-L4", "nervo": "obturatório", "local": "4 dedos abaixo da virilha, na parte de dentro da coxa.", "ativar": "Fechar as pernas.", "profundidade_mm": "20 a 40", "fonte": "classico"},
+        {"id": "BFCC", "nome": "Bíceps femoral cabeça curta", "raizes": "L5-S1", "nervo": "ciático (parte fibular)", "local": "Atrás da coxa, lado de fora, 4 dedos acima da prega poplítea, por dentro do tendão.", "ativar": "Dobrar o joelho.", "profundidade_mm": "20 a 40", "fonte": "classico"},
+        {"id": "GMED", "nome": "Glúteo médio", "raizes": "L5-S1", "nervo": "glúteo superior", "local": "3 a 4 dedos abaixo do meio da crista ilíaca, na lateral do quadril.", "ativar": "Abrir a perna deitado de lado.", "profundidade_mm": "30 a 50", "fonte": "classico"},
+        {"id": "PARA", "nome": "Paraespinhais lombares", "raizes": "L4-S1", "nervo": "ramos dorsais", "local": "1 a 2 dedos ao lado da linha dos ossinhos da coluna, na altura da raiz suspeita.", "ativar": "Repouso com o paciente de barriga para baixo; para relaxar, travesseiro sob a barriga.", "profundidade_mm": "30 a 50", "fonte": "classico"}
+      ]
+    }
+  }
+}

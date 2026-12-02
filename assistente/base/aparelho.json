@@ -1,0 +1,65 @@
+{
+  "aparelho": "Neurosoft Neuro-MEP-Micro",
+  "ref": "NS034201.006-020",
+  "serie": "00672109",
+  "ano": 2019,
+  "anvisa": "80969860001",
+  "software": "Neuro-MEP.NET",
+  "alimentacao": "USB 5 V, 2,5 W (pelo notebook)",
+  "nota_confianca": "Funções com confianca 'manual' vieram do manual do Neuro-MEP.NET (atalhos de teclado, modo 'Use Neuro-MEP old style' em Setup > Change > Program). Funções com confianca 'inferida' vieram do desenho do ícone no painel e precisam ser conferidas uma vez no aparelho. Para conferir, use a tela 'Calibrar teclas' do app.",
+  "teclas": {
+    "F2": {"forma": "oval azul", "posicao": "fileira de 4 teclas azuis embaixo da telinha, a 1ª da esquerda", "funcao": "Diminui a intensidade (mA) do choque", "atalho_pc": "F2", "confianca": "manual"},
+    "F3": {"forma": "oval azul", "posicao": "fileira de baixo da telinha, a 2ª", "funcao": "Aumenta a intensidade (mA) do choque", "atalho_pc": "F3", "confianca": "manual"},
+    "F4": {"forma": "oval azul", "posicao": "fileira de baixo da telinha, a 3ª", "funcao": "Diminui a duração do choque (ms)", "atalho_pc": "F4", "confianca": "manual"},
+    "F5": {"forma": "oval azul", "posicao": "fileira de baixo da telinha, a 4ª (a da direita)", "funcao": "Aumenta a duração do choque (ms)", "atalho_pc": "F5", "confianca": "manual"},
+    "F6": {"forma": "oval azul", "posicao": "coluna da direita da telinha, a de baixo", "funcao": "Liga ou desliga a monitoração do sinal (ver a linha ao vivo sem gravar)", "atalho_pc": "F6", "confianca": "manual"},
+    "F7": {"forma": "oval azul", "posicao": "coluna da direita da telinha, a do meio", "funcao": "Começa a gravar ou dispara o estímulo", "atalho_pc": "F7", "confianca": "manual"},
+    "F12": {"forma": "oval azul", "posicao": "canto de cima, ao lado do nome Neuro-MEP", "funcao": "Vai para o próximo nervo ou músculo do protocolo", "atalho_pc": "F12", "confianca": "manual"},
+    "Z": {"forma": "oval azul", "posicao": "canto de cima à direita, ao lado do F12", "funcao": "Mede a impedância dos eletrodos (se o contato com a pele está bom)", "atalho_pc": "Ctrl+Z", "confianca": "manual"},
+    "Esc": {"forma": "oval vermelho", "posicao": "à esquerda do losango Tab", "funcao": "Cancela, volta ou fecha a janela aberta", "atalho_pc": "Esc", "confianca": "manual"},
+    "Tab": {"forma": "losango cinza", "posicao": "no meio, entre o Esc e a tecla vermelha da ondinha", "funcao": "Passa para o próximo campo ou próximo traçado", "atalho_pc": "Tab", "confianca": "inferida"},
+    "ONDA_RISCADA": {"forma": "oval vermelho com desenho de onda riscada", "posicao": "à direita do losango Tab", "funcao": "Apaga o traçado atual para refazer (ou liga o filtro de rede). Conferir na primeira vez", "atalho_pc": "", "confianca": "inferida"},
+    "SETA_ESQ": {"forma": "triângulo cinza apontando para a esquerda", "posicao": "à esquerda do botão verde OK", "funcao": "Move para a esquerda: marcador, campo ou opção", "atalho_pc": "Seta esquerda", "confianca": "inferida"},
+    "SETA_DIR": {"forma": "triângulo cinza apontando para a direita", "posicao": "à direita do botão verde OK", "funcao": "Move para a direita: marcador, campo ou opção", "atalho_pc": "Seta direita", "confianca": "inferida"},
+    "OK": {"forma": "bolinha verde", "posicao": "no centro, entre as duas setas", "funcao": "Confirma (aceita a onda, o marcador ou a opção)", "atalho_pc": "Enter", "confianca": "inferida"},
+    "SIGMA": {"forma": "quadrado cinza com o símbolo Σ embaixo", "posicao": "fileira dos amarelos, o da esquerda", "funcao": "Liga a promediação (soma várias respostas para a onda pequena aparecer). Usado no sensitivo fraco e nos potenciais evocados", "atalho_pc": "Ins", "confianca": "manual"},
+    "SERIE": {"forma": "retângulo amarelo pequeno com '...' embaixo", "posicao": "o do meio na fileira dos amarelos", "funcao": "Choques em série, um atrás do outro (onda F, estimulação repetitiva)", "atalho_pc": "F9", "confianca": "inferida"},
+    "UNICO": {"forma": "retângulo amarelo grande com '.' embaixo", "posicao": "o da direita na fileira dos amarelos", "funcao": "Dá UM choque só", "atalho_pc": "", "confianca": "manual"},
+    "PLAY": {"forma": "retângulo cinza com ▶ embaixo", "posicao": "embaixo à esquerda", "funcao": "Inicia a aquisição (registro contínuo, agulha, evocado)", "atalho_pc": "F7", "confianca": "inferida"},
+    "PAUSA": {"forma": "retângulo cinza com ⏸ embaixo", "posicao": "embaixo, ao lado do ▶", "funcao": "Pausa a aquisição", "atalho_pc": "Espaço", "confianca": "manual"},
+    "DUR_MAIS": {"forma": "triângulo cinza para cima com o desenho de pulso", "posicao": "embaixo, à direita do ⏸, o de cima", "funcao": "Aumenta a duração do choque (0,1 para 0,2 para 0,5 para 1,0 ms)", "atalho_pc": "F5", "confianca": "inferida"},
+    "DUR_MENOS": {"forma": "triângulo cinza para baixo com o desenho de pulso", "posicao": "embaixo, à direita do ⏸, o de baixo", "funcao": "Diminui a duração do choque", "atalho_pc": "F4", "confianca": "inferida"}
+  },
+  "botoes_giratorios": {
+    "VARREDURA": {"posicao": "botão branco de cima, ao lado do F7 e F6", "icone": "uma onda com um risquinho", "funcao": "Varredura (ms por divisão): gira para a direita para 'esticar' ou 'encolher' a onda no tempo. No campo de distância, muda de 1 em 1 mm", "confianca": "manual"},
+    "SENSIBILIDADE": {"posicao": "botão branco do meio, ao lado do F5", "icone": "várias ondas com uma setinha para cima e para baixo", "funcao": "Sensibilidade ou ganho (µV ou mV por divisão): deixa a onda maior ou menor na tela. No campo de distância, muda de 10 em 10 mm", "confianca": "manual"},
+    "INTENSIDADE": {"posicao": "botão branco de baixo, ao lado das setas de pulso", "icone": "pulso com setinha", "funcao": "Intensidade do choque (mA), ajuste fino girando", "confianca": "inferida"}
+  },
+  "joystick": {"posicao": "alavanquinha à direita do OK", "funcao": "Move o marcador (cursor) em cima da onda: esquerda e direita mudam o tempo, cima e baixo trocam de traçado ou de marcador", "confianca": "inferida"},
+  "marcadores": {
+    "como_mover_no_pc": "O programa coloca os marcadores sozinho. Se estiver errado: arraste com o mouse, ou Alt + clique esquerdo no lugar certo da onda para procurar de novo.",
+    "nomes": {
+      "M": "onda motora (CMAP): marcador de início (latência) e de pico",
+      "S": "onda sensitiva (SNAP ou NAP)",
+      "F": "onda F",
+      "H": "reflexo H",
+      "R1_R2": "reflexo de piscamento (R1 = F2, R2 = F3 dentro do teste)",
+      "EP": "componentes dos evocados (N75, P100, N135, N20, P40, I, III, V...) são marcados clicando no nome do componente na barra e depois no ponto da onda"
+    }
+  },
+  "escalas_disponiveis": {
+    "sensibilidade_uV_div": [0.05, 0.075, 0.1, 0.15, 0.2, 0.25, 0.4, 0.5, 0.75, 1, 1.5, 2, 2.5, 4, 5, 7.5, 10, 15, 20, 25, 40, 50, 75, 100, 150, 200, 250, 400, 500, 750, 1000, 1500, 2000, 2500, 4000, 5000, 7500, 10000, 15000, 20000, 25000, 40000, 50000],
+    "varredura_ms_div": [0.1, 0.15, 0.2, 0.25, 0.4, 0.5, 0.75, 1, 1.5, 2, 2.5, 4, 5, 7.5, 10, 15, 20, 25, 40, 50, 75, 100, 150, 200, 250, 400],
+    "filtro_passa_alta_Hz": [0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 3, 5, 10, 20, 30, 50, 100, 200, 300, 500, 1000, 2000, 3000],
+    "filtro_passa_baixa_Hz": [10, 20, 35, 50, 75, 100, 150, 200, 300, 500, 1000, 2000, 3000, 5000, 10000],
+    "estimulo_mA": [0.1, 100],
+    "estimulo_duracao_ms": [0.1, 50],
+    "fone_dB": [0, 127]
+  },
+  "fontes": [
+    "Manual do Neuro-MEP.NET v3 (out/2016), prévia: https://bioclinicalservices.com.au/neurosoft/clinical/neuro-mep-net-user-manual-ver-3-oct-2016",
+    "Manual técnico Neuro-MEP: https://manuals.online/neurosoft/diagnostic-equipment/neuro-mep/user-manual/1a8b2",
+    "Folheto Neuro-MEP-Micro 2009: https://neurosoft.com/files/catalog/product/118/files/Neuro-MEP-Micro-2009.pdf",
+    "Fotos do aparelho do Dr. Matheus (painel, etiqueta, telas de eletroestimulação e áudio estimulação)"
+  ]
+}
