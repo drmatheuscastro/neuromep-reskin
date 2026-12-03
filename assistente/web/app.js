@@ -175,14 +175,18 @@ function escolherMembro(id) {
   escolherEstudo(primeiro.id);
 }
 function listarEstudos() {
-  let html = "", grupo = "", n = 0;
+  let html = "", grupo = "", n = 0, feitos = 0;
   for (const e of E.membro.estudos) {
     const g = GRUPO[e.tipo] || "";
     if (g !== grupo) { html += `<li class="grupo">${esc(g)}</li>`; grupo = g; }
     n++;
+    if (E.feitos[e.id]) feitos++;
     html += `<li class="item${e.id === E.estudoId ? " ativo" : ""}${E.feitos[e.id] ? " feito" : ""}" data-e="${e.id}"><span class="num">${E.feitos[e.id] ? "✓" : n}</span>${esc(e.nome)}</li>`;
   }
   $("#listaEstudos").innerHTML = html;
+  const c = $("#contaFeitos"), b = $("#barraFeitos");
+  if (c) c.textContent = n ? `${feitos}/${n} feitos` : "";
+  if (b) b.style.width = n ? (feitos / n) * 100 + "%" : "0";
 }
 $("#listaEstudos").onclick = (ev) => { const li = ev.target.closest("li.item"); if (li) escolherEstudo(li.dataset.e); };
 
@@ -227,7 +231,7 @@ function desenharFicha() {
   if (e.mnemonico) h += `<span class="mnemo">Para lembrar: ${esc(e.mnemonico)}</span>`;
   if (E.video) h += `<div class="secao video-nervo"><h4>Vídeo deste exame</h4><video controls preload="metadata" src="${esc(E.video)}"></video></div>`;
   if (e.aviso) h += `<div class="aviso-medico">${esc(e.aviso)}</div>`;
-  if (e.tipo === "agulha") h += `<div class="aviso-medico">A agulha é ato médico. O app só orienta e lê o sinal.</div>`;
+  else if (e.tipo === "agulha") h += `<div class="aviso-medico">A agulha é ato médico. O app só orienta e lê o sinal.</div>`;
   if (e.eletrodo_tipo) h += `<div class="secao"><h4>Eletrodo</h4>${rico(e.eletrodo_tipo)}</div>`;
 
   // eletrodos
@@ -306,7 +310,7 @@ function parseEscala(txt, padrao) {
 }
 function cores() {
   const c = getComputedStyle(document.documentElement);
-  return { grade: c.getPropertyValue("--grade").trim(), forte: c.getPropertyValue("--grade-forte").trim(), onda: c.getPropertyValue("--onda").trim(), texto: c.getPropertyValue("--texto2").trim(), verm: c.getPropertyValue("--vermelho").trim() };
+  return { grade: c.getPropertyValue("--grade").trim(), forte: c.getPropertyValue("--grade-forte").trim(), onda: c.getPropertyValue("--onda").trim(), texto: (c.getPropertyValue("--tela-texto") || c.getPropertyValue("--texto2")).trim(), verm: c.getPropertyValue("--vermelho").trim() };
 }
 function desenhar(ev) {
   const cv = $("#tela"), ctx = cv.getContext("2d");
@@ -337,7 +341,7 @@ function desenhar(ev) {
   ctx.stroke();
   // marcadores
   const md = ev.analise && ev.analise.medidas;
-  ctx.fillStyle = c.texto; ctx.font = "12px Segoe UI, system-ui, sans-serif";
+  ctx.fillStyle = c.texto; ctx.font = '12px "Cascadia Mono", Consolas, ui-monospace, monospace';
   if (md && md.latencia_inicio_ms != null) {
     const xl = X(md.latencia_inicio_ms);
     ctx.strokeStyle = c.verm; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(xl, y0 - 14); ctx.lineTo(xl, y0 + 14); ctx.stroke();

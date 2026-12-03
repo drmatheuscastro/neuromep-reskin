@@ -3,78 +3,130 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Assistente Neuro+</title>
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
 <header class="topo">
-  <div class="marca"><span class="logo">N+</span><div><b>Assistente Neuro+</b><small>Neuro-MEP-Micro ao vivo</small></div></div>
+  <div class="marca">
+    <span class="logo" aria-hidden="true">N+</span>
+    <div class="marca-txt">
+      <b>Assistente Neuro+</b>
+      <small>Neuro-MEP-Micro ao vivo</small>
+    </div>
+  </div>
+
   <div class="pilulas">
     <span id="pIA" class="pilula">IA: ...</span>
     <span id="pVivo" class="pilula">Traçados: esperando</span>
   </div>
+
   <div class="acoes">
-    <button id="bPainel" class="btn">Painel do aparelho</button>
-    <button id="bCalibrar" class="btn">Calibrar teclas</button>
-    <button id="bCamera" class="btn">Câmera</button>
-    <button id="bChat" class="btn primario">Perguntar</button>
+    <button id="bPainel" class="btn" type="button" aria-label="Painel do aparelho" title="Esquema das teclas do aparelho">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 8h4M7 12h2M7 16h6M15 8h2M13 12h4M17 16h0"/></svg>
+      <span>Painel</span>
+    </button>
+    <button id="bCalibrar" class="btn" type="button" aria-label="Calibrar teclas" title="Calibrar as teclas do seu aparelho">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.4"/><circle cx="10" cy="17" r="2.4"/></svg>
+      <span>Calibrar</span>
+    </button>
+    <button id="bCamera" class="btn" type="button" aria-label="Câmera" title="Conferir a posição pela câmera">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h2L9 4h6l1.5 2h2A2.5 2.5 0 0 1 21 8.5v8A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5z"/><circle cx="12" cy="12.5" r="3.2"/></svg>
+      <span>Câmera</span>
+    </button>
+    <button id="bTema" class="btn icone" type="button" title="Tema: automático" aria-label="Alternar tema">
+      <svg class="ico ico-auto" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor" stroke="none"/></svg>
+      <svg class="ico ico-claro" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+      <svg class="ico ico-escuro" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+    </button>
+    <button id="bChat" class="btn primario" type="button" aria-label="Perguntar" title="Perguntar ao neurofisiologista">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H8l-4 2 1-4.2A8 8 0 1 1 21 12z"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .9-1 1.6M12 16.2h0"/></svg>
+      <span>Perguntar</span>
+    </button>
   </div>
 </header>
 
 <main class="grade">
   <!-- coluna 1: membro e sequência -->
-  <nav class="col seq">
-    <div class="abas" id="abasMembro"></div>
-    <div id="posicao" class="dica"></div>
+  <nav class="col seq" aria-label="Sequência do exame">
+    <div class="col-tit">
+      <h3>Sequência</h3>
+      <span id="contaFeitos" class="col-sub"></span>
+    </div>
+    <div class="barra" aria-hidden="true"><i id="barraFeitos"></i></div>
+    <div class="abas" id="abasMembro" role="tablist"></div>
+    <div id="posicao" class="dica bloco-dica"></div>
     <ol id="listaEstudos" class="estudos"></ol>
-    <button id="bLimpar" class="btn fino">Novo paciente (zerar)</button>
+    <button id="bLimpar" class="btn fino largo" type="button">Novo paciente (zerar)</button>
   </nav>
 
   <!-- coluna 2: ficha do passo -->
-  <section class="col ficha" id="ficha">
-    <div class="vazio">Escolha o membro e o primeiro nervo à esquerda.</div>
+  <section class="col ficha-col" aria-label="Ficha do exame">
+    <div class="col-tit"><h3>Ficha do exame</h3></div>
+    <div class="cartao ficha" id="ficha">
+      <div class="vazio">
+        <svg class="vazio-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 14h3.5l2-6 3 12 3-9 2 3H22"/></svg>
+        Escolha o membro e o primeiro nervo à esquerda.
+      </div>
+    </div>
   </section>
 
   <!-- coluna 3: traçado e alertas -->
-  <section class="col vivo">
-    <div class="cartao">
+  <section class="col vivo" aria-label="Traçado ao vivo">
+    <div class="col-tit"><h3>Ao vivo</h3></div>
+    <div class="cartao cartao-tela">
       <div class="linha-tit">
-        <h3>Onda agora</h3>
+        <h3><span class="ponto-vivo" aria-hidden="true"></span>Onda agora</h3>
         <div class="sim">
-          <select id="selDefeito" title="Simular uma onda para treinar"></select>
-          <button id="bSimular" class="btn fino">Simular</button>
+          <select id="selDefeito" title="Simular uma onda para treinar" aria-label="Defeito a simular"></select>
+          <button id="bSimular" class="btn fino" type="button">Simular</button>
         </div>
       </div>
-      <canvas id="tela" width="720" height="360"></canvas>
+      <div class="moldura-tela">
+        <canvas id="tela" width="720" height="360" aria-label="Traçado da onda"></canvas>
+      </div>
       <div id="escalas" class="escalas"></div>
       <div id="veredito" class="veredito neutro"><b>Esperando a primeira onda</b><span>Dê um choque no aparelho ou use o simulador.</span></div>
       <div id="medidas" class="medidas"></div>
       <div id="achados"></div>
     </div>
-    <div id="alertas"></div>
+    <div id="alertas" role="status" aria-live="polite"></div>
   </section>
 </main>
 
 <!-- chat -->
-<aside id="chat" class="gaveta escondido">
-  <div class="gaveta-topo"><b>Pergunte ao neurofisiologista</b><button class="x" data-fecha="chat">×</button></div>
+<aside id="chat" class="gaveta escondido" aria-label="Chat com o neurofisiologista">
+  <div class="gaveta-topo">
+    <div>
+      <b>Pergunte ao neurofisiologista</b>
+      <small>Responde com a base do exame atual</small>
+    </div>
+    <button class="x" type="button" data-fecha="chat" aria-label="Fechar">&times;</button>
+  </div>
   <div id="msgs" class="msgs"></div>
   <label class="chk"><input type="checkbox" id="chkOutras"> Pedir segunda opinião às outras IAs</label>
   <form id="formChat" class="form-chat">
     <textarea id="txtPergunta" rows="2" placeholder="Ex.: a onda está com chiado, o que eu faço?"></textarea>
-    <button class="btn primario">Enviar</button>
+    <button class="btn primario" title="Enviar (Enter)">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2.6-6z"/></svg>
+      <span>Enviar</span>
+    </button>
   </form>
 </aside>
 
 <!-- câmera -->
-<div id="modalCamera" class="modal escondido">
+<div id="modalCamera" class="modal escondido" role="dialog" aria-modal="true" aria-label="Câmera no tripé">
   <div class="caixa larga">
-    <div class="gaveta-topo"><b>Câmera no tripé (fase 2)</b><button class="x" data-fecha="modalCamera">×</button></div>
+    <div class="gaveta-topo">
+      <div><b>Câmera no tripé</b><small>fase 2</small></div>
+      <button class="x" type="button" data-fecha="modalCamera" aria-label="Fechar">&times;</button>
+    </div>
     <p class="dica">Câmera de cima, pegando o membro inteiro e a fita métrica esticada. A IA confere se G1, G2, terra e a caneta estão no lugar.</p>
     <div class="cam-linha">
-      <select id="selCam"></select>
-      <button id="bLigarCam" class="btn">Ligar</button>
-      <button id="bFoto" class="btn primario">Conferir posição</button>
+      <select id="selCam" aria-label="Escolher câmera"></select>
+      <button id="bLigarCam" class="btn" type="button">Ligar</button>
+      <button id="bFoto" class="btn primario" type="button">Conferir posição</button>
       <label class="chk"><input type="checkbox" id="chkAuto"> conferir a cada 20 s</label>
     </div>
     <video id="video" autoplay playsinline muted></video>
@@ -84,24 +136,53 @@
 </div>
 
 <!-- calibrar teclas -->
-<div id="modalCal" class="modal escondido">
+<div id="modalCal" class="modal escondido" role="dialog" aria-modal="true" aria-label="Calibrar teclas">
   <div class="caixa larga">
-    <div class="gaveta-topo"><b>Calibrar teclas do seu Neuro-MEP-Micro</b><button class="x" data-fecha="modalCal">×</button></div>
+    <div class="gaveta-topo">
+      <div><b>Calibrar teclas do seu Neuro-MEP-Micro</b><small>confirme uma por uma</small></div>
+      <button class="x" type="button" data-fecha="modalCal" aria-label="Fechar">&times;</button>
+    </div>
     <p class="dica">Aperte cada tecla no aparelho e veja o que acontece na tela do Neuro-MEP.NET. Se bater, toque em "Confere". Se não, escreva o que ela faz. As marcadas como <span class="tag inferida">a conferir</span> foram deduzidas pelas fotos.</p>
     <div id="listaCal" class="lista-cal"></div>
   </div>
 </div>
 
 <!-- painel -->
-<div id="modalPainel" class="modal escondido">
+<div id="modalPainel" class="modal escondido" role="dialog" aria-modal="true" aria-label="Painel do aparelho">
   <div class="caixa">
-    <div class="gaveta-topo"><b>Painel do aparelho (esquema)</b><button class="x" data-fecha="modalPainel">×</button></div>
+    <div class="gaveta-topo">
+      <div><b>Painel do aparelho</b><small>esquema</small></div>
+      <button class="x" type="button" data-fecha="modalPainel" aria-label="Fechar">&times;</button>
+    </div>
     <div id="painelGrande"></div>
     <p class="dica">Toque numa tecla para ver o que ela faz.</p>
-    <div id="painelInfo" class="dica"></div>
+    <div id="painelInfo" class="info-tecla dica"></div>
   </div>
 </div>
 
+<script>
+/* tema: automático -> claro -> escuro */
+(function () {
+  var r = document.documentElement, b = document.getElementById("bTema");
+  var nomes = { auto: "automático", claro: "claro", escuro: "escuro" };
+  var ordem = ["auto", "claro", "escuro"];
+  var atual = "auto";
+  try { atual = localStorage.getItem("neuroplus_tema") || "auto"; } catch (e) {}
+  if (ordem.indexOf(atual) < 0) atual = "auto";
+  function aplicar(t, redesenhar) {
+    atual = t;
+    if (t === "auto") r.removeAttribute("data-tema"); else r.setAttribute("data-tema", t);
+    b.setAttribute("title", "Tema: " + nomes[t]);
+    b.setAttribute("data-tema-atual", t);
+    try { localStorage.setItem("neuroplus_tema", t); } catch (e) {}
+    if (redesenhar) window.dispatchEvent(new Event("resize"));
+  }
+  aplicar(atual, false);
+  b.addEventListener("click", function () {
+    aplicar(ordem[(ordem.indexOf(atual) + 1) % ordem.length], true);
+  });
+})();
+</script>
 <script src="app.js"></script>
 </body>
 </html>

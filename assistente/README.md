@@ -9,6 +9,7 @@ App que fica ao lado do Neuro-MEP.NET e ensina, em tempo real, quem nunca fez o 
 - **Chat de neurofisiologista** que conhece o aparelho de cabo a rabo (Claude), com segunda opinião opcional de ChatGPT, Gemini e Grok. Sem internet, responde pela base do app.
 - **Câmera no tripé (fase 2):** confere pela foto se os eletrodos e a caneta estão no lugar.
 - **Calibrar teclas:** algumas teclas do painel foram deduzidas pelas fotos. Na tela "Calibrar teclas" você aperta cada uma no aparelho e confirma.
+- **Tela clara ou escura:** o botão de meia-lua no topo alterna automático, claro e escuro (fica guardado). No escuro o traçado vira um osciloscópio, para sala de exame com pouca luz. A coluna da esquerda mostra quantos nervos do membro já foram feitos.
 
 ## Como abrir
 
