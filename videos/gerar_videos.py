@@ -46,6 +46,7 @@ COR = {
 
 # ---------------------------------------------------------------- base
 NERVOS = json.load(open(os.path.join(BASE, "nervos.json"), encoding="utf-8"))
+EVOCADOS = json.load(open(os.path.join(BASE, "evocados.json"), encoding="utf-8"))
 APARELHO = json.load(open(os.path.join(BASE, "aparelho.json"), encoding="utf-8"))
 
 # centro de cada tecla na foto real do painel (.producao/painel.jpg, 600x1200), e raio
@@ -93,6 +94,13 @@ def teclas_do_passo(txt):
 
 # ---------------------------------------------------------------- fala
 TROCAS_FALA = [
+    (r"\bFpz\b", "éfe pê zê"), (r"\bFz\b", "éfe zê"), (r"\bCz\b", "cê zê"), (r"\bOz\b", "ó zê"),
+    (r"\bO([12])\b", r"ó \1"), (r"\bCP([34])\b", r"cê pê \1"), (r"\bC([34])'", r"cê \1 linha"),
+    (r"\bPO([78])\b", r"pê ó \1"), (r"\bA([12])\b", r"a \1"), (r"\bM([12])\b", r"ême \1"),
+    (r"\bN(\d+)\b", r"ene \1"), (r"\bP(\d+)\b", r"pê \1"), (r"\bC(\d)\b(?!-)", r"cê \1"),
+    (r"(\d)\s*kΩ", r"\1 quilo-ohms"), (r"dB nHL", "decibéis"), (r"\bdB\b", "decibéis"),
+    (r"cd/m²", "candelas por metro quadrado"), (r"(\d+(?:[.,]\d+)?)\s*µs\b", r"\1 microssegundos"),
+    (r"\bPEV\b", "pê ê vê"), (r"\bPESS\b", "péss"), (r"\bPEATE\b", "pê ê a tê ê"), (r"\bECM\b", "esternocleidomastoideo"),
     (r"\bAPB\b", "abdutor curto do polegar"), (r"\bADM\b", "abdutor do dedo mínimo"),
     (r"\bFDI\b", "primeiro interósseo dorsal"), (r"\bEDB\b", "extensor curto dos dedos"),
     (r"\bAH\b", "abdutor do hálux"), (r"\bMCF\b", "metacarpofalângica"), (r"\bMTF\b", "metatarsofalângica"),
@@ -109,7 +117,7 @@ TROCAS_FALA = [
     (r"(\d),(\d)", r"\1 vírgula \2"), (r"\bC(\d)-T(\d)", r"cê \1, tê \2"), (r"\bC(\d)-C(\d)", r"cê \1, cê \2"),
     (r"\bL(\d)-S(\d)", r"éle \1, ésse \2"), (r"\bL(\d)-L(\d)", r"éle \1, éle \2"), (r"\bS(\d)-S(\d)", r"ésse \1, ésse \2"),
     (r"\bvc\b", "velocidade de condução"), (r"\bVC\b", "velocidade de condução"), (r"['\"]", ""),
-    (r"\s*/\s*", " ou "), (r"\(", ", "), (r"\)", ", "), (r"\s+,", ","), (r",\s*,", ","), (r"\s{2,}", " "),
+    (r"\s*/\s*", " ou "), (r"\(", ", "), (r"\)", ", "), (r"\s+,", ","), (r",\s*,", ","), (r",\s*\.", "."), (r"\.\s*\.", "."), (r"\s{2,}", " "),
 ]
 
 
@@ -453,6 +461,91 @@ def roteiro(eid):
     return e, cenas
 
 
+NOMES_ONDA = {"I": "onda um", "II": "onda dois", "III": "onda três", "IV": "onda quatro", "V": "onda cinco"}
+ROT_EVO = {"ativo": ("ATIVO", "g1"), "referencia": ("REF", "g2"), "terra": ("TERRA", "terra"), "erb": ("ERB", "g1"),
+           "cervical": ("NUCA", "g2"), "cortical": ("CABEÇA", "ajuste"), "poplitea": ("JOELHO", "g1"),
+           "lombar": ("LOMBAR", "g2")}
+
+
+ACENTOS = {"referencia": "referência", "frequencia": "frequência", "duracao": "duração", "catodo": "cátodo",
+           "luminancia": "luminância", "oculos": "óculos", "distancia": "distância", "mascaramento": "mascaramento",
+           "poplitea": "poplítea", "diferenca": "diferença", "latencia": "latência", "olho": "olho"}
+
+
+def acentuar(k):
+    return " ".join(ACENTOS.get(w, w) for w in k.replace("_", " ").split())
+
+
+def roteiro_evocado(eid):
+    ev = EVOCADOS["estudos"][eid]
+    ordem = list(EVOCADOS["estudos"])
+    pos = ordem.index(eid) + 1
+    prox = ordem[pos] if pos < len(ordem) else None
+    cenas = [dict(tipo="abertura", secao="Potencial evocado %d de %d" % (pos, len(ordem)), cor=COR["abertura"],
+                  titulo=ev["nome"], texto=ev.get("para_que", ""), extra=None,
+                  fala="%s. %s Este é o potencial evocado número %d de %d." % (ev["nome"], ev.get("para_que", ""), pos, len(ordem)))]
+    cenas.append(dict(tipo="posicao", secao="Antes de começar", cor=COR["pos"], titulo="Pele e pasta",
+                      texto=EVOCADOS.get("preparo_pele", ""), extra="Impedância abaixo de 5 kΩ em todos os eletrodos.",
+                      fala=EVOCADOS.get("preparo_pele", "")))
+    if "pev" in eid or "peate" in eid:
+        cenas.append(dict(tipo="posicao", secao="Medir a cabeça", cor=COR["pos"], titulo="Medida 10-20 com a fita",
+                          texto=EVOCADOS.get("medida_10_20", ""), extra=None, fala=EVOCADOS.get("medida_10_20", "")))
+    if ev.get("eletrodo_tipo"):
+        cenas.append(dict(tipo="foto", secao="Material", cor=COR["ajuste"], titulo="Eletrodo", texto=ev["eletrodo_tipo"],
+                          img="aparelho_mesa.jpg", fala="Material: " + ev["eletrodo_tipo"] + "."))
+    for k, v in (ev.get("eletrodos") or {}).items():
+        if k == "opcionais" or not isinstance(v, dict):
+            continue
+        rot, c = ROT_EVO.get(k, (k[:6].upper(), "g1"))
+        cenas.append(dict(tipo="eletrodo", secao="Onde colar: " + acentuar(k), cor=COR[c], rotulo=rot,
+                          titulo=v.get("pos", ""), texto=v.get("leigo", ""), extra=v.get("medida") or None,
+                          fala="Eletrodo %s. Vai em %s. Em palavras simples: %s. %s" % (
+                              acentuar(k), v.get("pos", ""), v.get("leigo", ""), v.get("medida", ""))))
+    est = ev.get("estimulo") or {}
+    if est:
+        linhas = ["%s: %s" % (acentuar(a).capitalize(), str(b).replace(".", ",") if isinstance(b, float) else b)
+                  for a, b in est.items()]
+        cenas.append(dict(tipo="lista", secao="O estímulo", cor=COR["choque"], titulo="Como estimular", linhas=linhas[:8],
+                          img="aparelho_tela.jpg", fala="O estímulo. " + ". ".join(linhas[:8]) + "."))
+        if est.get("catodo"):
+            cenas[-1]["fala"] += " " + frase_catodo(est["catodo"])
+    cfg = ev.get("config") or {}
+    if cfg:
+        nomes = {"sensibilidade": "Sensibilidade (botão do meio)", "varredura": "Varredura (botão de cima)",
+                 "passa_alta_Hz": "Filtro passa-alta", "passa_baixa_Hz": "Filtro passa-baixa", "notch": "Filtro de rede",
+                 "promediacoes": "Somas (Σ)", "replicas": "Réplicas"}
+        un = {"passa_alta_Hz": " Hz", "passa_baixa_Hz": " Hz"}
+        linhas = ["%s: %s%s" % (nomes.get(a, a.replace("_", " ")), str(b).replace(".", ","), un.get(a, ""))
+                  for a, b in cfg.items() if not isinstance(b, dict)]
+        cenas.append(dict(tipo="ajuste", secao="Ajuste do aparelho", cor=COR["ajuste"], titulo="Valores", linhas=linhas[:8],
+                          teclas=["VARREDURA", "SENSIBILIDADE"], fala="Ajuste do aparelho. " + ". ".join(linhas[:7]) + "."))
+    for i, p in enumerate(ev.get("teclas_passo_a_passo", [])):
+        cenas.append(dict(tipo="passo", secao="Passo %d nas teclas" % (i + 1), cor=COR["ajuste"], titulo="Passo %d" % (i + 1),
+                          texto=p, teclas=teclas_do_passo(p), fala="Passo %d. %s" % (i + 1, p)))
+    ondas = ev.get("ondas") or {}
+    if ondas:
+        linhas = ["%s: %s" % (a, b) for a, b in ondas.items()]
+        cenas.append(dict(tipo="lista", secao="As ondas", cor=COR["onda"], titulo="O que marcar", linhas=linhas,
+                          img="aparelho_tela.jpg",
+                          fala="As ondas que você vai marcar. " + ". ".join("%s: %s" % (NOMES_ONDA.get(a, a), b) for a, b in ondas.items()) + "."))
+    nor = ev.get("normal") or {}
+    if nor:
+        linhas = ["%s: %s" % (acentuar(a.replace("_ms", "")).capitalize(), b) for a, b in nor.items() if a != "fonte"]
+        cenas.append(dict(tipo="lista", secao="Valores normais", cor=COR["onda"], titulo="Normal é", linhas=linhas,
+                          img="aparelho_tela.jpg", rodape=("Fonte: " + nor["fonte"]) if nor.get("fonte") else None,
+                          fala="Valores normais. " + ". ".join(linhas) + ". Sempre faça duas réplicas que se sobreponham."))
+    for a in (ev.get("armadilhas") or [])[:3]:
+        cenas.append(dict(tipo="alerta", secao="Cuidado", cor=COR["alerta"], titulo="Erro comum", texto=a, fala="Cuidado. " + a))
+    fim = "Pronto. Guarde com OK."
+    if prox:
+        fim += " Depois aperte F12 e vá para o próximo: %s." % EVOCADOS["estudos"][prox]["nome"]
+    else:
+        fim += " Este foi o último potencial evocado."
+    cenas.append(dict(tipo="fim", secao="Fim", cor=COR["abertura"], titulo="Pronto!", texto=fim,
+                      teclas=["OK", "F12"] if prox else ["OK"], fala=fim))
+    return ev, cenas
+
+
 # ---------------------------------------------------------------- render
 def render(cena, t, nome_estudo):
     """t vai de 0 a 1 ao longo da cena."""
@@ -532,6 +625,29 @@ def render(cena, t, nome_estudo):
             if nomes:
                 d.text((xt, y + 30), "Tecla: " + ", ".join(nomes), font=fonte(28, True), fill=(255, 90, 90))
 
+    elif tp == "lista":
+        kb = ken_burns(foto(cena.get("img", "aparelho_tela.jpg")), (60, 100, 420, 660), t)
+        im.paste(kb, (60, 100))
+        d.rectangle([60, 100, 420, 660], outline=cena["cor"], width=4)
+        xt = 460
+        larg = W - xt - 50
+        y = texto_bloco(d, (xt, 104), cena["titulo"], 40, cena["cor"], larg, True) + 6
+        n = len(cena["linhas"])
+        alt_disp = (H - 60 - y) - (40 if cena.get("rodape") else 0)
+        tam = 24 if n <= 5 else 20
+        for i, ln in enumerate(cena["linhas"]):
+            if t * n * 1.4 < i:
+                break
+            linhas = quebrar(ln, fonte(tam, True), larg - 30)[:3]
+            h = len(linhas) * int(tam * 1.25) + 16
+            if y + h > 100 + 60 + alt_disp + 40:
+                break
+            d.rounded_rectangle([xt, y, W - 50, y + h], 12, fill=(255, 255, 255, 28))
+            texto_bloco(d, (xt + 14, y + 8), "\n".join(linhas), tam, COR["texto"], larg - 30, True)
+            y += h + 8
+        if cena.get("rodape"):
+            d.text((xt, H - 70), cena["rodape"], font=fonte(18), fill=COR["texto2"])
+
     elif tp == "onda":
         prog = min(1.0, t / 0.55)
         tela = tela_onda(NERVOS["estudos"][cena["eid"]], prog, t > 0.6)
@@ -556,7 +672,7 @@ def render(cena, t, nome_estudo):
 
 
 def gerar(eid, voz):
-    e, cenas = roteiro(eid)
+    e, cenas = roteiro_evocado(eid) if eid in EVOCADOS["estudos"] else roteiro(eid)
     for c in cenas:
         c["eid"] = eid
     audio = bytearray()
@@ -591,7 +707,7 @@ def todos():
     ids = []
     for m in ("superior", "inferior"):
         ids += NERVOS["membros"][m]["ordem"]
-    return ids
+    return ids + list(EVOCADOS["estudos"])
 
 
 if __name__ == "__main__":
