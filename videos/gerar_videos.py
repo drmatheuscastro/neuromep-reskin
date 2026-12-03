@@ -545,7 +545,7 @@ def render(cena, t, nome_estudo):
 
     elif tp == "alerta":
         d.rounded_rectangle([60, 120, W - 60, H - 80], 26, fill=(120, 20, 20, 170), outline=COR["alerta"], width=6)
-        d.text((110, 170), "!", font=fonte(120, True), fill=(255, 255, 255), anchor="lm")
+        d.text((120, 215), "!", font=fonte(110, True), fill=(255, 255, 255), anchor="lm")
         texto_bloco(d, (200, 150), cena["titulo"], 48, (255, 255, 255), W - 320, True)
         texto_bloco(d, (200, 230), cena["texto"], ajustar_tam(cena["texto"], W - 320, 330, 38, 22), (255, 235, 235), W - 320)
 
