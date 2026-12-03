@@ -40,6 +40,25 @@ with open(alvo, "w", encoding="utf-8") as f:
     f.write(LANCADOR)
 os.makedirs(os.path.join(pasta, "assistente", "videos"), exist_ok=True)
 
+
+# leva os vídeos baixados (pasta Downloads) para assistente\\videos
+import glob, shutil
+VIDEOS = ['agulha_mi', 'agulha_ms', 'fibular_f', 'fibular_motor', 'fibular_superficial_sensitivo', 'mediano_f', 'mediano_motor', 'mediano_sensitivo', 'peate', 'pess_mi', 'pess_ms', 'pev_flash', 'pev_reversao', 'radial_sensitivo', 'reflexo_h', 'sural_sensitivo', 'tibial_f', 'tibial_motor', 'ulnar_f', 'ulnar_motor', 'ulnar_sensitivo']
+pasta_videos = os.path.join(pasta, "assistente", "videos")
+origens = {os.path.join(os.path.expanduser("~"), "Downloads"), os.path.dirname(os.path.abspath(__file__))}
+for nome in VIDEOS:
+    destino = os.path.join(pasta_videos, nome + ".mp4")
+    achados = []
+    for o in origens:
+        achados += glob.glob(os.path.join(o, glob.escape(nome) + ".mp4")) + glob.glob(os.path.join(o, glob.escape(nome) + " (*).mp4"))
+    achados = [a for a in achados if os.path.abspath(a) != os.path.abspath(destino)]
+    if achados:
+        mais_novo = max(achados, key=os.path.getmtime)
+        try:
+            shutil.move(mais_novo, destino)
+        except Exception:
+            pass
+
 # atalho na área de trabalho, com o ícone do Neuro+
 try:
     pyw = os.path.join(os.path.dirname(sys.executable), "pythonw.exe")
