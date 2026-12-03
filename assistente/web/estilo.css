@@ -164,3 +164,4 @@ svg .k { cursor: pointer; }
 svg .k.acesa > * { stroke: #ff3b30; stroke-width: 4; }
 .mini-painel svg { width: 150px; float: right; margin: 0 0 6px 10px; }
 .vazio { color: var(--texto2); padding: 30px 10px; text-align: center; }
+.video-nervo video { width: 100%; max-height: 360px; border-radius: 10px; background: #000; display: block; }

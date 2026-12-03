@@ -28,6 +28,19 @@ PORTA = int(os.environ.get("NEUROPLUS_PORTA", "8765"))
 PASTA_WEB = os.path.join(AQUI, "web")
 PASTA_TRACOS = os.environ.get("NEUROPLUS_PASTA_TRACOS", os.path.join(AQUI, "tracos_entrada"))
 ARQ_CALIBRACAO = os.path.join(PASTA_BASE, "teclas_calibradas.json")
+# vídeos por nervo (<estudo_id>.mp4): pasta do ambiente, ./videos ou ../videos
+PASTAS_VIDEOS = [x for x in (os.environ.get("NEUROPLUS_PASTA_VIDEOS"), os.path.join(AQUI, "videos"),
+                             os.path.join(os.path.dirname(AQUI), "videos")) if x]
+
+
+def caminho_video(eid):
+    if not eid or not all(c.isalnum() or c == "_" for c in eid):
+        return None
+    for pasta in PASTAS_VIDEOS:
+        cam = os.path.join(pasta, eid + ".mp4")
+        if os.path.isfile(cam):
+            return cam
+    return None
 
 TIPOS = {".html": "text/html; charset=utf-8", ".js": "application/javascript; charset=utf-8",
          ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png",
@@ -269,6 +282,50 @@ class Manipulador(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(dados)
 
+    def _video(self, cam):
+        """Serve o mp4 com suporte a Range, para o vídeo poder avançar e voltar."""
+        if not cam:
+            self.send_error(404)
+            return
+        total = os.path.getsize(cam)
+        ini, fim, codigo = 0, total - 1, 200
+        faixa = self.headers.get("Range", "")
+        if faixa.startswith("bytes="):
+            a, _, z = faixa[6:].split(",")[0].partition("-")
+            try:
+                if a:
+                    ini = int(a)
+                    fim = min(int(z), total - 1) if z else total - 1
+                else:
+                    ini = max(0, total - int(z))
+                codigo = 206
+            except ValueError:
+                ini, fim, codigo = 0, total - 1, 200
+            if ini > fim or ini >= total:
+                self.send_response(416)
+                self.send_header("Content-Range", "bytes */%d" % total)
+                self.end_headers()
+                return
+        self.send_response(codigo)
+        self.send_header("Content-Type", "video/mp4")
+        self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Content-Length", str(fim - ini + 1))
+        if codigo == 206:
+            self.send_header("Content-Range", "bytes %d-%d/%d" % (ini, fim, total))
+        self.end_headers()
+        try:
+            with open(cam, "rb") as f:
+                f.seek(ini)
+                falta = fim - ini + 1
+                while falta > 0:
+                    bloco = f.read(min(65536, falta))
+                    if not bloco:
+                        break
+                    self.wfile.write(bloco)
+                    falta -= len(bloco)
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+
     # ------------------------------ GET
     def do_GET(self):
         u = urllib.parse.urlparse(self.path)
@@ -302,7 +359,10 @@ class Manipulador(BaseHTTPRequestHandler):
                 if not e:
                     return self._json({"erro": "estudo não encontrado"}, 404)
                 texto = json.dumps(e, ensure_ascii=False)
-                return self._json({"estudo": e, "termos": b.termos_no_texto(texto)})
+                video = "/videos/%s.mp4" % eid if caminho_video(eid) else None
+                return self._json({"estudo": e, "termos": b.termos_no_texto(texto), "video": video})
+            if p.startswith("/videos/") and p.endswith(".mp4"):
+                return self._video(caminho_video(urllib.parse.unquote(p[8:-4])))
             if p == "/api/aparelho":
                 return self._json(b.aparelho)
             if p == "/api/glossario":

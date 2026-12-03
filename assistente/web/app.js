@@ -189,7 +189,7 @@ $("#listaEstudos").onclick = (ev) => { const li = ev.target.closest("li.item"); 
 async function escolherEstudo(id) {
   E.estudoId = id;
   const r = await api("/api/estudo/" + encodeURIComponent(id));
-  E.estudo = r.estudo; E.termos = r.termos || [];
+  E.estudo = r.estudo; E.termos = r.termos || []; E.video = r.video || null;
   E.ponto = (E.estudo.estimulos && E.estudo.estimulos[0] && E.estudo.estimulos[0].id) || null;
   await api("/api/estudo_atual", { estudo_id: id, ponto: E.ponto });
   listarEstudos();
@@ -225,6 +225,7 @@ function desenharFicha() {
   const e = E.estudo;
   let h = `<h2>${esc(e.nome)}</h2><div class="sub">${rico(e.para_que || "")}</div>`;
   if (e.mnemonico) h += `<span class="mnemo">Para lembrar: ${esc(e.mnemonico)}</span>`;
+  if (E.video) h += `<div class="secao video-nervo"><h4>Vídeo deste exame</h4><video controls preload="metadata" src="${esc(E.video)}"></video></div>`;
   if (e.aviso) h += `<div class="aviso-medico">${esc(e.aviso)}</div>`;
   if (e.tipo === "agulha") h += `<div class="aviso-medico">A agulha é ato médico. O app só orienta e lê o sinal.</div>`;
   if (e.eletrodo_tipo) h += `<div class="secao"><h4>Eletrodo</h4>${rico(e.eletrodo_tipo)}</div>`;
